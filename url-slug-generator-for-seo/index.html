@@ -1,0 +1,218 @@
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Slug Generator for SEO - Clean & SEO-Friendly URLs</title>
+    <meta name="description" content="Convert titles and long strings into clean, hyphenated, SEO-friendly URL slugs instantly with this free client-side tool.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is a URL slug?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A URL slug is the exact part of a URL that identifies a particular page on a website in an easy-to-read form, usually placed after the domain name."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Why are SEO-friendly slugs important?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "SEO-friendly slugs help search engines and users instantly understand what the target page is about, improving click-through rates and search rankings."
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
+    <header class="w-full bg-white border-b border-slate-200 py-4 px-6">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <a href="/" class="text-indigo-600 font-semibold hover:underline flex items-center gap-1">
+                &larr; Home
+            </a>
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400 bg-slate-100 px-2.5 py-1 rounded-md">SEO Tool</span>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+        <!-- Top Ad Slot -->
+        <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">URL Slug Generator</h1>
+            <p class="text-slate-600 mb-6">Paste your post title or headline below to generate a clean, SEO-friendly URL slug instantly.</p>
+
+            <!-- Tool Interface -->
+            <div class="space-y-4">
+                <div>
+                    <label for="input-text" class="block text-sm font-medium text-slate-700 mb-1">Input Text / Title</label>
+                    <input type="text" id="input-text" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" placeholder="e.g., 10 Best Ways to Improve Your Local SEO in 2024!">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                    <div>
+                        <label for="separator" class="block text-sm font-medium text-slate-700 mb-1">Separator</label>
+                        <select id="separator" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="-">Hyphen (-)</option>
+                            <option value="_">Underscore (_)</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center pt-6">
+                        <label class="flex items-center cursor-pointer">
+                            <input type="checkbox" id="lowercase" checked class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+                            <span class="ml-2 text-sm text-slate-700">Force Lowercase</span>
+                        </label>
+                    </div>
+                    <div class="flex items-center pt-6">
+                        <label class="flex items-center cursor-pointer">
+                            <input type="checkbox" id="remove-stopwords" class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+                            <span class="ml-2 text-sm text-slate-700">Remove Stop Words</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <label for="output-slug" class="block text-sm font-medium text-slate-700 mb-1">Generated Slug</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="output-slug" readonly class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 font-mono text-sm text-slate-800 outline-none">
+                        <button id="copy-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-3 rounded-xl transition duration-150 flex items-center justify-center shrink-0">
+                            Copy
+                        </button>
+                        <button id="reset-btn" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium px-4 py-3 rounded-xl transition duration-150 flex items-center justify-center shrink-0">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEO Guide Section -->
+        <section class="mt-12 bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">What Makes a Good URL Slug for SEO?</h2>
+            <div class="prose prose-slate max-w-none text-slate-600 space-y-3 text-sm md:text-base">
+                <p>URL slugs are an important ranking factor and user experience element. Keeping them short, descriptive, and keyword-rich helps search engine crawlers understand context efficiently.</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li><strong>Keep it concise:</strong> Remove unnecessary words and focus strictly on core keywords.</li>
+                    <li><strong>Use hyphens:</strong> Always separate words with hyphens (-) rather than underscores (_) for optimal indexing.</li>
+                    <li><strong>Avoid special characters:</strong> Strip out punctuation, symbols, and accented characters to prevent broken encoding links.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="mt-8 bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+            <div class="space-y-4 text-sm md:text-base">
+                <div>
+                    <h3 class="font-semibold text-slate-900">What is a URL slug?</h3>
+                    <p class="text-slate-600 mt-1">A URL slug is the exact part of a URL that identifies a particular page on a website in an easy-to-read form, usually placed after the domain name.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-slate-900">Why are SEO-friendly slugs important?</h3>
+                    <p class="text-slate-600 mt-1">SEO-friendly slugs help search engines and users instantly understand what the target page is about, improving click-through rates and search rankings.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Ad Slot -->
+        <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+    <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">More Free Online Tools</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/calculate-surface-area-cylinder/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حسب مساحة أسطوانة</div><div class="text-xs text-slate-500">أداة مجانية لحساب المساحة الجانبية والكلية للإسطوانة بدقة وسرعة مع شرح القوانين الرياضية. مستهدفة للبحث في مصر والسعودية.</div></a><a href="/calculate-personal-loan-installment-egypt-saudi/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Financial Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حساب قسط القرض الشخصي في مصر والسعودية</div><div class="text-xs text-slate-500">أداة مجانية وسريعة لحساب الأقساط الشهرية للقروض الشخصية والتمويل في البنوك المصرية والسعودية بدقة.</div></a><a href="/arabic-tashkeel-remover/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">أدوات النصوص</div><div class="font-bold text-slate-800 text-sm mb-1">إزالة التشكيل وتنظيف النصوص العربية</div><div class="text-xs text-slate-500">احذف الحركات الإعرابية، الكشيدة، والمسافات الزائدة، ووحّد الهمزات بضغطة زر واحدة.</div></a><a href="/arabic-word-counter-and-reading-time/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">أدوات النصوص</div><div class="font-bold text-slate-800 text-sm mb-1">حاسبة الكلمات ووقت القراءة العربي</div><div class="text-xs text-slate-500">أداة دقيقة لحساب عدد الكلمات، الحروف، السطور، وتقدير وقت القراءة للنصوص العربية والانجليزية مباشرة في متصفحك.</div></a></div></section>
+</main>
+
+    <footer class="w-full bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+        <p>&copy; 2024 URL Slug Generator. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const inputEl = document.getElementById('input-text');
+        const outputEl = document.getElementById('output-slug');
+        const separatorEl = document.getElementById('separator');
+        const lowercaseEl = document.getElementById('lowercase');
+        const stopwordsEl = document.getElementById('remove-stopwords');
+        const copyBtn = document.getElementById('copy-btn');
+        const resetBtn = document.getElementById('reset-btn');
+
+        const stopWordsList = new Set(['a', 'about', 'above', 'after', 'again', 'against', 'all', 'am', 'an', 'and', 'any', 'are', 'aren't', 'as', 'at', 'be', 'because', 'been', 'before', 'being', 'below', 'between', 'both', 'but', 'by', 'can't', 'cannot', 'could', 'couldn't', 'did', 'didn't', 'do', 'does', 'doesn't', 'doing', 'don't', 'down', 'during', 'each', 'few', 'for', 'from', 'further', 'had', 'hadn't', 'has', 'hasn't', 'have', 'haven't', 'having', 'he', 'he'd', 'he'll', 'he's', 'her', 'here', 'here's', 'hers', 'herself', 'him', 'himself', 'his', 'how', 'how's', 'i', 'i'd', 'i'll', 'i'm', 'i've', 'if', 'in', 'into', 'is', 'isn't', 'it', 'it's', 'its', 'itself', 'let's', 'me', 'more', 'most', 'mustn't', 'my', 'myself', 'no', 'nor', 'not', 'of', 'off', 'on', 'once', 'only', 'or', 'other', 'ought', 'our', 'ours', 'ourselves', 'out', 'over', 'own', 'same', 'shan't', 'she', 'she'd', 'she'll', 'she's', 'should', 'shouldn't', 'so', 'some', 'such', 'than', 'that', 'that's', 'the', 'their', 'theirs', 'them', 'themselves', 'then', 'there', 'there's', 'these', 'they', 'they'd', 'they'll', 'they're', 'they've', 'this', 'those', 'through', 'to', 'too', 'under', 'until', 'up', 'very', 'was', 'wasn't', 'we', 'we'd', 'we'll', 'we're', 'we've', 'were', 'weren't', 'what', 'what's', 'when', 'when's', 'where', 'where's', 'which', 'while', 'who', 'who's', 'whom', 'why', 'why's', 'with', 'won't', 'would', 'wouldn't', 'you', 'you'd', 'you'll', 'you're', 'you've', 'your', 'yours', 'yourself', 'yourselves']);
+
+        function generateSlug() {
+            let text = inputEl.value.trim();
+            if (!text) {
+                outputEl.value = '';
+                return;
+            }
+
+            if (lowercaseEl.checked) {
+                text = text.toLowerCase();
+            }
+
+            // Normalize unicode characters
+            text = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+            let words = text.split(/\s+/);
+
+            if (stopwordsEl.checked) {
+                words = words.filter(word => {
+                    const cleanWord = word.replace(/[^a-z0-9]/gi, '');
+                    return !stopWordsList.has(cleanWord);
+                });
+            }
+
+            let slug = words.join(' ');
+
+            // Replace non-alphanumeric characters with spaces or remove them
+            slug = slug.replace(/[^a-zA-Z0-9\s]/g, '');
+            
+            const sep = separatorEl.value;
+            slug = slug.trim().replace(/\s+/g, sep);
+
+            outputEl.value = slug;
+        }
+
+        inputEl.addEventListener('input', generateSlug);
+        separatorEl.addEventListener('change', generateSlug);
+        lowercaseEl.addEventListener('change', generateSlug);
+        stopwordsEl.addEventListener('change', generateSlug);
+
+        copyBtn.addEventListener('click', () => {
+            if (!outputEl.value) return;
+            navigator.clipboard.writeText(outputEl.value);
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            copyBtn.classList.replace('bg-indigo-600', 'bg-emerald-600');
+            setTimeout(() => {
+                copyBtn.textContent = originalText;
+                copyBtn.classList.replace('bg-emerald-600', 'bg-indigo-600');
+            }, 2000);
+        });
+
+        resetBtn.addEventListener('click', () => {
+            inputEl.value = '';
+            outputEl.value = '';
+            lowercaseEl.checked = true;
+            stopwordsEl.checked = false;
+            separatorEl.value = '-';
+        });
+    </script>
+    <script src="/ads.js"></script>
+</body>
+</html>
