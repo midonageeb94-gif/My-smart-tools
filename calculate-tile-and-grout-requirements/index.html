@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب كمية السيراميك والترويبة بدقة - حاسبة السيراميك للجدران والأرضيات</title>
+    <meta name="description" content="احسب عدد بلاط السيراميك والبورسلين وكمية الترويبة المطلوبة لمشروع تشطيب منزلك في مصر والسعودية بسهولة ودقة مع حساب نسبة الهدر.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "كيف يتم حساب كمية السيراميك المطلوبة للغرفة؟",
+          "accessed": "2023-10-01",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يتم حساب مساحة الأرضية أو الجدران (الطول × العرض)، ثم قسمتها على مساحة البلاطة الواحدة، وإضافة نسبة هدر تتراوح بين 5% إلى 10% لتعويض القطع التالفة أثناء القص."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما هي نسبة الهدر المناسبة عند شراء السيراميك؟",
+          "accessed": "2023-10-01",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تعتمد نسبة الهدر على شكل الغرفة؛ ففي الغرف المستطيلة البسيطة تكفي 5%، بينما يفضل زيادة النسبة إلى 10% أو 15% في حال وجود زوايا كثيرة أو تركيب السيراميك بشكل قطعي (معقوف)."
+          }
+        }
+      ]
+    }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Main Container -->
+    <div class="max-w-4xl mx-auto px-4 py-8 w-full">
+        
+        <!-- Navigation Header -->
+        <div class="flex justify-between items-center mb-6">
+            <a href="/" class="text-blue-600 hover:text-blue-800 font-semibold text-sm flex items-center gap-1">
+                &larr; Home
+            </a>
+            <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full">أداة مجانية</span>
+        </div>
+
+        <!-- Header Title -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3">حساب كمية السيراميك والترويبة</h1>
+            <p class="text-slate-600 max-w-xl mx-auto text-sm md:text-base">احسب بدقة عدد البلاط المطلوب ومونة الترويبة لمشروع التشطيب الخاص بك مع حساب نسبة الهدر تلقائياً.</p>
+        </header>
+
+        <!-- Top Ad Slot -->
+        <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+        <!-- Calculator Card -->
+        <main class="bg-white shadow-xl rounded-2xl p-6 md:p-8 border border-slate-100">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- Room Dimensions -->
+                <div>
+                    <h2 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-100">أبعاد المساحة (الأرضية أو الجدران)</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">طول المساحة (المتر)</label>
+                            <input type="number" id="roomLength" step="0.01" placeholder="مثال: 5" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">عرض المساحة (المتر)</label>
+                            <input type="number" id="roomWidth" step="0.01" placeholder="مثال: 4" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tile Dimensions -->
+                <div>
+                    <h2 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-100">أبعاد بلاطة السيراميك / البورسلين</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">طول البلاطة (السنتيمتر)</label>
+                            <input type="number" id="tileLength" step="0.1" placeholder="مثال: 60" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">عرض البلاطة (السنتيمتر)</label>
+                            <input type="number" id="tileWidth" step="0.1" placeholder="مثال: 60" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Settings / Waste -->
+            <div class="mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <label class="block text-sm font-medium text-slate-700 mb-1">نسبة الهدر المقدرة (%)</label>
+                <select id="wastePercentage" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <option value="5">5% (غرف مربعة أو مستطيلة بسيطة)</option>
+                    <option value="10" selected>10% (نسبة قياسية لمعظم الغرف)</option>
+                    <option value="15">15% (وجود زوايا وأعمدة كثيرة أو قص قطري)</option>
+                </select>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button onclick="calculateTiles()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition duration-200 shadow-md">احساب الكمية الآن</button>
+                <button onclick="resetForm()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 px-6 rounded-xl transition duration-200">إعادة ضبط</button>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsContainer" class="hidden mt-8 pt-6 border-t border-slate-200">
+                <h3 class="text-xl font-bold text-slate-800 mb-4">نتائج الحساب:</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-center">
+                        <span class="block text-xs text-blue-600 font-semibold mb-1">المساحة الكلية (مع الهدر)</span>
+                        <span id="resTotalArea" class="text-2xl font-bold text-blue-900">0</span> <span class="text-sm text-blue-700">متر مربع</span>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100 text-center">
+                        <span class="block text-xs text-emerald-600 font-semibold mb-1">عدد البلاطات المطلوبة</span>
+                        <span id="resTotalTiles" class="text-2xl font-bold text-emerald-900">0</span> <span class="text-sm text-emerald-700">بلاطة</span>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-100 text-center">
+                        <span class="block text-xs text-amber-600 font-semibold mb-1">عدد الكراتين التقريبي</span>
+                        <span id="resTotalCartons" class="text-2xl font-bold text-amber-900">0</span> <span class="text-sm text-amber-700">كرتونة (افتراض 1م²)</span>
+                    </div>
+                </div>
+                <div class="flex justify-end">
+                    <button onclick="copyResults()" id="copyBtn" class="bg-slate-800 hover:bg-slate-900 text-white text-sm py-2 px-4 rounded-lg transition duration-200 flex items-center gap-2">
+                        نسخ النتائج
+                    </button>
+                </div>
+            </div>
+        <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">أدوات مجانية أخرى قد تهمك</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/arabic-tashkeel-remover/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">أدوات النصوص</div><div class="font-bold text-slate-800 text-sm mb-1">إزالة التشكيل وتنظيف النصوص العربية</div><div class="text-xs text-slate-500">احذف الحركات الإعرابية، الكشيدة، والمسافات الزائدة، ووحّد الهمزات بضغطة زر واحدة.</div></a><a href="/calculate-zakat-al-fitr-egypt-saudi/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حاسبة زكاة الفطر 2024 - حساب قيمة زكاة الفطر في مصر والسعودية</div><div class="text-xs text-slate-500">أداة مجانية لحساب قيمة زكاة الفطر بدقة بناءً على أسعار الأرز أو القمح في مصر والسعودية. احسب مقدار الزكاة الواجب إخراجها بسهولة.</div></a><a href="/calculate-surface-area-cylinder/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حسب مساحة أسطوانة</div><div class="text-xs text-slate-500">أداة مجانية لحساب المساحة الجانبية والكلية للإسطوانة بدقة وسرعة مع شرح القوانين الرياضية. مستهدفة للبحث في مصر والسعودية.</div></a><a href="/url-slug-generator-for-seo/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">SEO Tools</div><div class="font-bold text-slate-800 text-sm mb-1">URL Slug Generator for SEO - Clean & SEO-Friendly URLs</div><div class="text-xs text-slate-500">Convert titles and long strings into clean, hyphenated, SEO-friendly URL slugs instantly with this free client-side tool.</div></a></div></section>
+</main>
+
+        <!-- SEO Guide & Article Section -->
+        <article class="mt-12 bg-white shadow-sm rounded-2xl p-6 md:p-8 border border-slate-100 prose max-w-none text-slate-700">
+            <h2 class="text-2xl font-bold text-slate-900 mb-4">دليل شراء وحساب السيراميك والبورسلين في مصر والسعودية</h2>
+            <p class="mb-4">يعتبر اختيار وحساب كميات السيراميك والبورسلين خطوة محورية عند تشطيب الشقق والمنازل للسيطرة على ميزانية التشطيب وتجنب شراء كميات زائدة أو ناقصة تسبب تعطيل العمل.</p>
+            
+            <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">كيف تستخدم حاسبة السيراميك بفعالية؟</h3>
+            <ol class="list-decimal list-inside space-y-2 mb-4">
+                <li><strong>قياس الأبعاد بدقة:</strong> استخدم متر القياس لتحديد أطوال وأعراض الأرضيات أو الجدران المراد تبليطها بالمتر.</li>
+                <li><strong>إدخال أبعاد البلاطة:</strong> قم بقياس طول وعرض البلاطة الواحدة بالسنتيمتر (مثل 60×60 سم أو 50×50 سم).</li>
+                <li><strong>تحديد نسبة الهدر:</strong> احرص دائماً على إضافة نسبة هدر (عادة ما تكون 10%) نظراً للقص والزوايا وهدر المعلم أثناء التركيب.</li>
+            </ol>
+
+            <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">الأسئلة الشائعة (FAQ)</h3>
+            <div class="space-y-4">
+                <div>
+                    <h4 class="font-bold text-slate-800">كيف يتم حساب كمية السيراميك المطلوبة للغرفة؟</h4>
+                    <p class="text-sm text-slate-600">يتم حساب مساحة الأرضية أو الجدران (الطول × العرض)، ثم قسمتها على مساحة البلاطة الواحدة، وإضافة نسبة هدر تتراوح بين 5% إلى 10%.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800">ما هي نسبة الهدر المناسبة عند شراء السيراميك؟</h4>
+                    <p class="text-sm text-slate-600">تعتمد النسبة على شكل الغرفة؛ ففي الغرف المستطيلة تكفي 5%، وتصل إلى 10-15% في حال وجود أعمدة أو زوايا كثيرة أو تركيب قطري.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Bottom Ad Slot -->
+        <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500">
+        <p>&copy; 2023 أدوات البناء الذكية. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        function calculateTiles() {
+            const roomLength = parseFloat(document.getElementById('roomLength').value);
+            const roomWidth = parseFloat(document.getElementById('roomWidth').value);
+            const tileLengthCm = parseFloat(document.getElementById('tileLength').value);
+            const tileWidthCm = parseFloat(document.getElementById('tileWidth').value);
+            const wastePercentage = parseFloat(document.getElementById('wastePercentage').value);
+
+            if (!roomLength || !roomWidth || !tileLengthCm || !tileWidthCm) {
+                alert('يرجى ملء جميع الحقول المطلوبة بشكل صحيح.');
+                return;
+            }
+
+            // Calculate room area in square meters
+            const roomArea = roomLength * roomWidth;
+            
+            // Calculate single tile area in square meters
+            const tileArea = (tileLengthCm / 100) * (tileWidthCm / 100);
+
+            if (tileArea <= 0) {
+                alert('أبعاد البلاطة غير صالحة.');
+                return;
+            }
+
+            // Calculate base number of tiles
+            const baseTilesCount = Math.ceil(roomArea / tileArea);
+
+            // Apply waste percentage
+            const totalTilesCount = Math.ceil(baseTilesCount * (1 + (wastePercentage / 100)));
+            const totalAreaWithWaste = (roomArea * (1 + (wastePercentage / 100))).toFixed(2);
+            
+            // Assuming roughly 1 square meter per carton for standard calculations or estimate cartons based on area
+            const estimatedCartons = Math.ceil(totalAreaWithWaste);
+
+            // Display results
+            document.getElementById('resTotalArea').innerText = totalAreaWithWaste;
+            document.getElementById('resTotalTiles').innerText = totalTilesCount;
+            document.getElementById('resTotalCartons').innerText = estimatedCartons;
+            
+            document.getElementById('resultsContainer').classList.remove('hidden');
+            document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            document.getElementById('roomLength').value = '';
+            document.getElementById('roomWidth').value = '';
+            document.getElementById('tileLength').value = '';
+            document.getElementById('tileWidth').value = '';
+            document.getElementById('wastePercentage').value = '10';
+            document.getElementById('resultsContainer').classList.add('hidden');
+        }
+
+        function copyResults() {
+            const area = document.getElementById('resTotalArea').innerText;
+            const tiles = document.getElementById('resTotalTiles').innerText;
+            const cartons = document.getElementById('resTotalCartons').innerText;
+            
+            const textToCopy = `نتائج حساب السيراميك:\n- المساحة الإجمالية (مع الهدر): ${area} متر مربع\n- عدد البلاطات المطلوبة: ${tiles} بلاطة\n- عدد الكراتين التقريبي: ${cartons} كرتونة`;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.innerText = 'تم النسخ بنجاح!';
+                setTimeout(() => {
+                    btn.innerText = 'نسخ النتائج';
+                }, 2000);
+            });
+        }
+    </script>
+    <script src="/ads.js"></script>
+</body>
+</html>

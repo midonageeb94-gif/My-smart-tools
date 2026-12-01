@@ -1,5 +1,14 @@
 [
   {
+    "slug": "calculate-tile-and-grout-requirements",
+    "title": "حساب كمية السيراميك والترويبة - أدوات البناء الذكية",
+    "category": "Tools",
+    "description": "أداة مجانية دقيقة لحساب عدد بلاط السيراميك والبورسلين وكمية الترويبة (الجراوت) المطلوبة لأي غرفة أو أرضية في مصر والسعودية مع نسبة الهدر.",
+    "url": "https://mysmarttools.midonageeb94.workers.dev/calculate-tile-and-grout-requirements/",
+    "created_at": "2026-12-01 12:05",
+    "pub_date_rfc822": "Tue, 01 Dec 2026 12:05:50 +0000"
+  },
+  {
     "slug": "calculate-expected-weight-loss-duration",
     "title": "حسابة مدة خسارة الوزن المتوقعة - خطتك للوصول للوزن المثالي",
     "category": "الصحة والرشاقة",
