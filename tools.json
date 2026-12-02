@@ -1,5 +1,14 @@
 [
   {
+    "slug": "aspect-ratio-calculator-for-video",
+    "title": "Aspect Ratio Calculator for Video & Image Dimensions",
+    "category": "Design Tools",
+    "description": "Calculate missing video or image widths, heights, and maintain correct aspect ratios (16:9, 4:3, 21:9) instantly with this free client-side tool.",
+    "url": "https://mysmarttools.midonageeb94.workers.dev/aspect-ratio-calculator-for-video/",
+    "created_at": "2026-12-02 12:08",
+    "pub_date_rfc822": "Wed, 02 Dec 2026 12:08:14 +0000"
+  },
+  {
     "slug": "calculate-tile-and-grout-requirements",
     "title": "حساب كمية السيراميك والترويبة - أدوات البناء الذكية",
     "category": "Tools",
