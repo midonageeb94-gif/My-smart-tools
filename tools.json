@@ -1,5 +1,14 @@
 [
   {
+    "slug": "calculate-hijri-to-gregorian-age",
+    "title": "حاسبة العمر بالهجري والميلادي - احسب عمرك بدقة",
+    "category": "Tools",
+    "description": "أداة مجانية لحساب العمر بدقة بالتقويمين الهجري والميلادي. اكتشف عمرك بالأيام والشهور والسنوات بسهولة وسرعة.",
+    "url": "https://mysmarttools.midonageeb94.workers.dev/calculate-hijri-to-gregorian-age/",
+    "created_at": "2026-12-04 10:59",
+    "pub_date_rfc822": "Fri, 04 Dec 2026 10:59:27 +0000"
+  },
+  {
     "slug": "calculate-inheritance-shares-islamic",
     "title": "حساب الميراث الشرعي بدقة - حاسبة توزيع التركات مجاناً",
     "category": "Tools",
