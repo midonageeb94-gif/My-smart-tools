@@ -1,5 +1,14 @@
 [
   {
+    "slug": "calculate-ac-power-btu-room",
+    "title": "حساب قدرة المكيف بالـ BTU حسب مساحة الغرفة - مصر والسعودية",
+    "category": "Tools",
+    "description": "أداة مجانية لحساب قدرة التكييف المناسبة لمساحة غرفتك بالحصان ووحدة التبريد BTU بدقة لمناخ مصر والسعودية. اعرف كام طن تكييف محتاج لغرفتك.",
+    "url": "https://mysmarttools.midonageeb94.workers.dev/calculate-ac-power-btu-room/",
+    "created_at": "2026-12-07 11:08",
+    "pub_date_rfc822": "Mon, 07 Dec 2026 11:08:56 +0000"
+  },
+  {
     "slug": "calculate-fabric-requirements-for-curtains",
     "title": "حساب قماش الستائر - أداة حساب أمتار القماش المطلوبة للستائر مجاناً",
     "category": "Tools",

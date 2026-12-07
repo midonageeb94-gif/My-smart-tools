@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب قدرة المكيف بالـ BTU حسب مساحة الغرفة - مصر والسعودية</title>
+    <meta name="description" content="احسب قدرة التكييف المناسبة لمساحتك بدقة. معرفة كم حصان و BTU تحتاج لغرفتك في مصر والسعودية لتوفير الكهرباء وأفضل أداء تبريد.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "كيف أعرف حجم التكييف المناسب للغرفة؟",
+          "-name": "كيف أعرف حجم التكييف المناسب للغرفة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يعتمد حجم التكييف على مساحة الغرفة (الطول × العرض) بالمتر المربع، بالإضافة إلى عوامل أخرى مثل التعرض لأشعة الشمس المباشرة، الدور الأخير، وارتفاع السقف."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما هي الـ BTU في التكييف؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "الـ BTU هي وحدة الحرارة البريطانية التي تقيس القدرة التبريدية للمكيف. كل 1 حصان يعادل تقريبا 12,000 BTU."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Main Container -->
+    <div class="max-w-4xl mx-auto px-4 py-8 w-full">
+        
+        <!-- Breadcrumb / Home Link -->
+        <nav class="mb-6 text-sm">
+            <a href="/" class="text-blue-600 hover:underline font-semibold flex items-center gap-1">
+                &larr; <span id="home-text">الرئيسية (Home)</span>
+            </a>
+        </nav>
+
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-slate-900 mb-2">حساب قدرة المكيف بالـ BTU لمساحة الغرفة</h1>
+            <p class="text-slate-600">أداة دقيقة لحساب كم حصان أو وحدة تبريد تحتاج لتكييف غرفتك في مصر والسعودية</p>
+        </header>
+
+        <!-- Top Ad Slot -->
+        <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+        <!-- Tool Card -->
+        <main class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <form id="acForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Room Length -->
+                    <div>
+                        <label for="length" class="block text-sm font-semibold text-slate-700 mb-2">طول الغرفة (بالمتر)</label>
+                        <input type="number" id="length" step="0.1" min="1" required placeholder="مثال: 5" 
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                    </div>
+                    <!-- Room Width -->
+                    <div>
+                        <label for="width" class="block text-sm font-semibold text-slate-700 mb-2">عرض الغرفة (بالمتر)</label>
+                        <input type="number" id="width" step="0.1" min="1" required placeholder="مثال: 4" 
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                    </div>
+                </div>
+
+                <!-- Sun Exposure & Floor -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="sun" class="block text-sm font-semibold text-slate-700 mb-2">تعرض الغرفة للشمس</label>
+                        <select id="sun" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition bg-white">
+                            <option value="normal">عادية (ظلال أو شمس خفيفة)</option>
+                            <option value="sunny">معرضة للشمس بشكل مباشر (طوال اليوم)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="floor" class="block text-sm font-semibold text-slate-700 mb-2">موقع الغرفة في المبنى</label>
+                        <select id="floor" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition bg-white">
+                            <option value="middle">الدور الأوسط (متوسط الحرارة)</option>
+                            <option value="top">الدور الأخير (مواجه لسطح المبنى)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition duration-200 shadow-md shadow-blue-500/20">
+                        احسب قدرة التكييف
+                    </button>
+                    <button type="button" id="resetBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 px-6 rounded-xl transition duration-200">
+                        إعادة ضبط
+                    </button>
+                </div>
+            </form>
+
+            <!-- Results Section -->
+            <div id="resultSection" class="mt-8 hidden border-t border-slate-100 pt-6">
+                <h3 class="text-lg font-bold text-slate-900 mb-4">النتيجة التقديرية المناسبة:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-blue-50 border border-blue-100 rounded-xl p-4">
+                        <span class="block text-xs font-semibold text-blue-600 mb-1">قدرة التكييف بالـ BTU</span>
+                        <span id="btuResult" class="text-2xl font-bold text-blue-900">-</span>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
+                        <span class="block text-xs font-semibold text-emerald-600 mb-1">الحصان التقديري (HP)</span>
+                        <span id="hpResult" class="text-2xl font-bold text-emerald-900">-</span>
+                    </div>
+                </div>
+                <div class="mt-4 flex gap-3">
+                    <button id="copyBtn" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold py-2 px-4 rounded-lg transition">
+                        نسخ النتيجة
+                    </button>
+                    <span id="copyStatus" class="text-xs text-emerald-600 flex items-center hidden">تم النسخ بنجاح!</span>
+                </div>
+            </div>
+        <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">أدوات مجانية أخرى قد تهمك</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/url-slug-generator-for-seo/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">SEO Tools</div><div class="font-bold text-slate-800 text-sm mb-1">URL Slug Generator for SEO - Clean & SEO-Friendly URLs</div><div class="text-xs text-slate-500">Convert titles and long strings into clean, hyphenated, SEO-friendly URL slugs instantly with this free client-side tool.</div></a><a href="/calculate-service-charge-restaurant/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حساب خدمة المطاعم والنسبة المئوية | أداة حساب الخدمة والضريبة أونلاين</div><div class="text-xs text-slate-500">أداة مجانية لحساب قيمة خدمة المطاعم (Service Charge) والضريبة المضافة على الفواتير بسهولة في مصر والسعودية، لمعرفة المبلغ الإجمالي بدقة قبل الدفع.</div></a><a href="/calculate-expected-weight-loss-duration/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">الصحة والرشاقة</div><div class="font-bold text-slate-800 text-sm mb-1">حسابة مدة خسارة الوزن المتوقعة - خطتك للوصول للوزن المثالي</div><div class="text-xs text-slate-500">أداة مجانية دقيقة لحساب الوقت المتوقع للوصول إلى الوزن المطلوب بناءً على معدل الحرق والنشاط اليومي في مصر والسعودية.</div></a><a href="/calculate-hijri-to-gregorian-age/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حاسبة العمر بالهجري والميلادي - احسب عمرك بدقة</div><div class="text-xs text-slate-500">أداة مجانية لحساب العمر بدقة بالتقويمين الهجري والميلادي. اكتشف عمرك بالأيام والشهور والسنوات بسهولة وسرعة.</div></a></div></section>
+</main>
+
+        <!-- SEO Guide & FAQ Section -->
+        <section class="mt-12 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-6">
+            <h2 class="text-xl font-bold text-slate-900">دليل اختيار تكييف الهواء المناسب في مصر والسعودية</h2>
+            <p class="text-slate-600 leading-relaxed">
+                يعتبر اختيار قدرة المكيف الصحيحة أمراً بالغ الأهمية للحفاظ على كفاءة الجهاز وتوفير استهلاك الكهرباء، خاصة في الدول ذات المناخ الحار مثل مصر والمملكة العربية السعودية. شراء تكييف بقدرة أقل من المطلوب سيؤدي لعمل الجهاز بشكل مستمر دون تبريد كافٍ، بينما شراء قدرة أكبر قد يستهلك طاقة أكثر ويؤدي لدورات فصل وتوصيل سريعة تقلل العمر الافتراضي.
+            </p>
+            
+            <h3 class="text-lg font-bold text-slate-900 pt-2">الأسئلة الشائعة</h3>
+            <div class="space-y-4">
+                <div>
+                    <h4 class="font-semibold text-slate-800">كيف أعرف حجم التكييف المناسب للغرفة؟</h4>
+                    <p class="text-slate-600 text-sm mt-1">يعتمد حجم التكييف على مساحة الغرفة (الطول × العرض) بالمتر المربع، بالإضافة إلى عوامل أخرى مثل التعرض لأشعة الشمس المباشرة، والدور الأخير.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-slate-800">ما هي وحدة BTU؟</h4>
+                    <p class="text-slate-600 text-sm mt-1">هي اختصار لوحدة الحرارة البريطانية (British Thermal Unit)، وتُستخدم لقياس الطاقة التبريدية للمكيفات. كل 1 حصان يعادل تقريبا 12,000 BTU.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Ad Slot -->
+        <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 text-xs text-slate-400">
+        &copy; 2025 كافة الحقوق محفوظة.
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const form = document.getElementById('acForm');
+        const resetBtn = document.getElementById('resetBtn');
+        const resultSection = document.getElementById('resultSection');
+        const btuResult = document.getElementById('btuResult');
+        const hpResult = document.getElementById('hpResult');
+        const copyBtn = document.getElementById('copyBtn');
+        const copyStatus = document.getElementById('copyStatus');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const length = parseFloat(document.getElementById('length').value);
+            const width = parseFloat(document.getElementById('width').value);
+            const sun = document.getElementById('sun').value;
+            const floor = document.getElementById('floor').value;
+
+            if (!length || !width) return;
+
+            let area = length * width;
+            // Base calculation: roughly 400 to 500 BTU per square meter for standard GCC/MENA climate
+            let btuPerSqM = 500;
+
+            if (sun === 'sunny') {
+                btuPerSqM += 100;
+            }
+            if (floor === 'top') {
+                btuPerSqM += 100;
+            }
+
+            let totalBtu = Math.round(area * btuPerSqM);
+            
+            // Standard rounding to market available sizes (e.g. 9000, 12000, 18000, 24000, 30000)
+            let estimatedHp = (totalBtu / 12000).toFixed(1);
+
+            btuResult.textContent = totalBtu.toLocaleString() + ' BTU / ساعة';
+            hpResult.textContent = estimatedHp + ' حصان تقريباً';
+            resultSection.classList.remove('hidden');
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        resetBtn.addEventListener('click', function() {
+            form.reset();
+            resultSection.classList.add('hidden');
+            copyStatus.classList.add('hidden');
+        });
+
+        copyBtn.addEventListener('click', function() {
+            const textToCopy = `قدرة التكييف المطلوبة: ${btuResult.textContent} (${hpResult.textContent})`;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                copyStatus.classList.remove('hidden');
+                setTimeout(() => copyStatus.classList.add('hidden'), 2000);
+            });
+        });
+    </script>
+    <script src="/ads.js"></script>
+</body>
+</html>
