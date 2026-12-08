@@ -1,5 +1,14 @@
 [
   {
+    "slug": "calculate-text-to-speech-duration",
+    "title": "Text to Speech Duration Calculator",
+    "category": "Content Tools",
+    "description": "Calculate how long your text will take to be read aloud based on average speaking speeds. Perfect for podcasters, video creators, and accessibility planning.",
+    "url": "https://mysmarttools.midonageeb94.workers.dev/calculate-text-to-speech-duration/",
+    "created_at": "2026-12-08 10:58",
+    "pub_date_rfc822": "Tue, 08 Dec 2026 10:58:56 +0000"
+  },
+  {
     "slug": "calculate-ac-power-btu-room",
     "title": "حساب قدرة المكيف بالـ BTU حسب مساحة الغرفة - مصر والسعودية",
     "category": "Tools",
