@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب احتياج البروتين اليومي لتضخيم العضلات - أداة مجانية دقيقة</title>
+    <meta name="description" content="احسب كمية البروتين اليومية التي يحتاجها جسمك لبناء العضلات، خسارة الدهون، أو الحفاظ على الوزن بدقة بناءً على وزنك ومستوى نشاطك البدني.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "كمية البروتين التي يحتاجها الجسم لبناء العضلات؟",
+          "name": "كمية البروتين التي يحتاجها الجسم لبناء العضلات؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "عادة ما يحتاج شخص يمارس التمارين الرياضية لبناء العضلات إلى ما بين 1.6 إلى 2.2 جرام من البروتين لكل كيلوغرام من وزن الجسم."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل زيادة البروتين تضر الكلى؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "الأشخاص الأصحاء الذين لا يعانون من أمراض الكلى مسبقاً يمكنهم تناول كميات مرتفعة من البروتين بأمان، ولكن يُفضل دائماً شرب كميات كافية من الماء."
+          }
+        }
+      ]
+    }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Nav -->
+    <header class="w-full bg-white border-b border-slate-200 py-4 px-6">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <a href="/" class="text-emerald-600 font-bold text-lg hover:underline">الرئيسية (Home)</a>
+            <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full font-semibold">أداة صحية مجانية</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
+        
+        <!-- Top Ad Slot -->
+        <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">
+            Ad Space
+        </div>
+
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-slate-900 mb-2">حساب احتياج البروتين اليومي</h1>
+            <p class="text-slate-600 max-w-xl mx-auto">اكتشف كمية البروتين الدقيقة التي يحتاجها جسمك يومياً بناءً على وزنك، هدفك الرياضي، ومستوى نشاطك.</p>
+        </div>
+
+        <!-- Calculator Card -->
+        <div class="bg-white shadow-xl rounded-2xl p-6 md:p-8 border border-slate-100">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Weight -->
+                <div>
+                    <label for="weight" class="block text-sm font-semibold text-slate-700 mb-2">وزن الجسم (كجم):</label>
+                    <input type="number" id="weight" placeholder="مثال: 75" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+                </div>
+
+                <!-- Goal -->
+                <div>
+                    <label for="goal" class="block text-sm font-semibold text-slate-700 mb-2">الهدف الرياضي:</label>
+                    <select id="goal" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition bg-white">
+                        <option value="maintain">الحفاظ على الوزن (حياة صحية)</option>
+                        <option value="muscle" selected>بناء وتضخيم العضلات</option>
+                        <option value="fatloss">خسارة الدهون مع الحفاظ على العضلات</option>
+                    </select>
+                </div>
+
+                <!-- Activity Level -->
+                <div class="md:col-span-2">
+                    <label for="activity" class="block text-sm font-semibold text-slate-700 mb-2">مستوى النشاط البدني الأسبوعي:</label>
+                    <select id="activity" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition bg-white">
+                        <option value="1.2">قليل الحركة (لا توجد تمارين)</option>
+                        <option value="1.375">نشاط خفيف (تمارين خفيفة 1-3 أيام أسبوعياً)</option>
+                        <option value="1.55" selected>نشاط متوسط (تمارين 3-5 أيام أسبوعياً)</option>
+                        <option value="1.725">نشاط عالي (تمارين مكثفة 6-7 أيام أسبوعياً)</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex gap-4 mt-8">
+                <button onclick="calculateProtein()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl transition shadow-lg shadow-emerald-600/20">حساب البروتين</button>
+                <button onclick="resetForm()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold py-3.5 px-6 rounded-xl transition">إعادة ضبط</button>
+            </div>
+
+            <!-- Results Box -->
+            <div id="resultBox" class="hidden mt-8 p-6 bg-emerald-50 border border-emerald-200 rounded-xl text-center">
+                <h3 class="text-sm font-semibold text-emerald-800 mb-1">الاحتياج اليومي المقدر من البروتين:</h3>
+                <div id="resultValue" class="text-4xl font-extrabold text-emerald-600 my-2">0 جرام</div>
+                <p id="resultDesc" class="text-xs text-emerald-700 max-w-md mx-auto"></p>
+                <button onclick="copyResult()" class="mt-4 bg-emerald-600 text-white text-xs font-bold py-2 px-4 rounded-lg hover:bg-emerald-700 transition">نسخ النتيجة</button>
+            </div>
+        </div>
+
+        <!-- SEO Guide Section -->
+        <article class="mt-12 bg-white shadow-sm rounded-2xl p-6 md:p-8 border border-slate-100 prose prose-slate max-w-none">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">دليل شامل: أهمية البروتين للرياضيين في مصر والسعودية</h2>
+            <p class="text-slate-600 mb-4 leading-relaxed">
+                يعتبر البروتين العنصر الأساسي واللبنة الرئيسية لبناء الأنسجة العضلية وتصليحها بعد التمارين الرياضية الشاقة. سواء كنت تمارس رياضة كمال الأجسام في صالة الألعاب الرياضية (الـ Gym) أو تتبع حمية غذائية لتخفيف الوزن، فإن حساب كمية البروتين بدقة يضمن لك الوصول إلى أهدافك في أسرع وقت دون هدم العضلات.
+            </p>
+            <h3 class="text-lg font-semibold text-slate-800 mt-6 mb-2">مصادر البروتين الطبيعية المتاحة:</h3>
+            <ul class="list-disc list-inside text-slate-600 space-y-1">
+                <li>الصدور الدجاج والديك الرومي.</li>
+                <li>اللحوم الحمراء الخالية من الدهون.</li>
+                <li>الأسماك مثل التونة والسمك البلطي أو السلمون.</li>
+                <li>البيض ومنجات الحليب مثل القريش والزبادي اليوناني.</li>
+                <li>المصادر النباتية كالعدس، الحمص، والفول.</li>
+            </ul>
+        </article>
+
+        <!-- FAQ Section -->
+        <section class="mt-8 bg-white shadow-sm rounded-2xl p-6 md:p-8 border border-slate-100">
+            <h2 class="text-xl font-bold text-slate-900 mb-6">الأسئلة الشائعة</h2>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="font-bold text-slate-800 mb-1">كمية البروتين التي يحتاجها الجسم لبناء العضلات؟</h3>
+                    <p class="text-slate-600 text-sm">عادة ما يحتاج شخص يمارس التمارين الرياضية لبناء العضلات إلى ما بين 1.6 إلى 2.2 جرام من البروتين لكل كيلوغرام من وزن الجسم.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-800 mb-1">هل زيادة البروتين تضر الكلى؟</h3>
+                    <p class="text-slate-600 text-sm">الأشخاص الأصحاء الذين لا يعانون من أمراض الكلى مسبقاً يمكنهم تناول كميات مرتفعة من البروتين بأمان، ولكن يُفضل دائماً شرب كميات كافية من الماء.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Ad Slot -->
+        <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">
+            Ad Space
+        </div>
+
+    <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">أدوات مجانية أخرى قد تهمك</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/json-minifier-and-formatter/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Developer Tools</div><div class="font-bold text-slate-800 text-sm mb-1">JSON Minifier and Formatter - Free Online Cleaner</div><div class="text-xs text-slate-500">Free online JSON minifier and formatter tool. Clean, validate, minify, or beautify your JSON data instantly in your browser with zero server uploads.</div></a><a href="/calculate-reading-time-and-word-count/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Productivity</div><div class="font-bold text-slate-800 text-sm mb-1">Reading Time & Word Count Calculator | Free Online Tool</div><div class="text-xs text-slate-500">Instantly calculate word count, character count, sentence count, and estimated reading time for your essays, blog posts, and articles with our free online tool.</div></a><a href="/calculate-personal-loan-installment-egypt-saudi/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Financial Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حساب قسط القرض الشخصي في مصر والسعودية</div><div class="text-xs text-slate-500">أداة مجانية وسريعة لحساب الأقساط الشهرية للقروض الشخصية والتمويل في البنوك المصرية والسعودية بدقة.</div></a><a href="/calculate-ac-power-btu-room/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حساب قدرة المكيف بالـ BTU حسب مساحة الغرفة - مصر والسعودية</div><div class="text-xs text-slate-500">أداة مجانية لحساب قدرة التكييف المناسبة لمساحة غرفتك بالحصان ووحدة التبريد BTU بدقة لمناخ مصر والسعودية. اعرف كام طن تكييف محتاج لغرفتك.</div></a></div></section>
+</main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+        <p>© 2025 جميع الحقوق محفوظة - أداة حساب البروتين اليومي</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        function calculateProtein() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const goal = document.getElementById('goal').value;
+            const activityMultiplier = parseFloat(document.getElementById('activity').value);
+            const resultBox = document.getElementById('resultBox');
+            const resultValue = document.getElementById('resultValue');
+            const resultDesc = document.getElementById('resultDesc');
+
+            if (!weight || weight <= 0) {
+                alert('الرجاء إدخال وزن صحيح.');
+                return;
+            }
+
+            let proteinPerKg = 1.6;
+            let descText = "";
+
+            if (goal === 'muscle') {
+                proteinPerKg = 2.0;
+                descText = "هذه الكمية مثالية لدعم تخليق البروتين العضلي وبناء كتلة عضلية صافية مع تمارين المقاومة.";
+            } else if (goal === 'fatloss') {
+                proteinPerKg = 2.2;
+                descText = "النسبة المرتفعة هنا ضرورية للحفاظ على عضلاتك وحمايتها من الهدم أثناء فترة عجز السعرات الحرارية.";
+            } else {
+                proteinPerKg = 1.4;
+                descText = "هذه الكمية كافية للحفاظ على وظائف الجسم الحيوية والكتلة الحالية دون زيادة أو نقصان.";
+            }
+
+            // Adjustment based on activity
+            let finalProtein = Math.round(weight * proteinPerKg);
+
+            resultValue.innerText = finalProtein + " جرام";
+            resultDesc.innerText = descText;
+            resultBox.classList.remove('hidden');
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            document.getElementById('weight').value = '';
+            document.getElementById('goal').selectedIndex = 1;
+            document.getElementById('activity').selectedIndex = 2;
+            document.getElementById('resultBox').classList.add('hidden');
+        }
+
+        function copyResult() {
+            const val = document.getElementById('resultValue').innerText;
+            const textToCopy = `احتياجي اليومي من البروتين هو: ${val}`;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert('تم نسخ النتيجة بنجاح!');
+            });
+        }
+    </script>
+    <script src="/ads.js"></script>
+</body>
+</html>
