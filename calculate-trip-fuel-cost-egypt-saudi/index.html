@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة تكلفة بنزين الرحلة والسفر في مصر والسعودية</title>
+  <meta name="description" content="احسب تكلفة الوقود والبنزين لرحلتك بالسيارة بين المدن في مصر والسعودية بدقة. أداة سهلة لحساب كمية البنزين باللتر وتقسيم التكلفة على المسافرين.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Cairo', sans-serif; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "حاسبة تكلفة بنزين الرحلة",
+        "url": "https://example.com/calculate-trip-fuel-cost-egypt-saudi",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ar",
+        "description": "أداة مجانية لحساب كمية وقود السيارة وتكلفتها أثناء الرحلات والأسفار في مصر والسعودية."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "كيف احسب تكلفة البنزين لرحلتي؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "تضرب المسافة الإجمالية بالكيلومتر في معدل استهلاك سيارتك للوقود لكل 100 كم، ثم تضرب الناتج في سعر لتر البنزين الحالي في مدينتك أو دولتك."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ما هو معدل الاستهلاك الطبيعي للبنزين لكل 100 كيلومتر؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "السيارات الاقتصادية تستهلك بين 5 إلى 7 لترات لكل 100 كم، بينما السيارات المتوسطة تستهلك 8 إلى 10 لترات، والسيارات الكبيرة أو الدفع الرباعي تستهلك 11 إلى 15 لتر لكل 100 كم."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+  <!-- Header Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="bg-emerald-600 text-white p-2 rounded-lg font-bold text-xl">⛽</div>
+        <span class="font-extrabold text-lg text-slate-800">حاسبة وقود الرحلات</span>
+      </div>
+      <nav>
+        <a href="/" class="text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-colors">الرئيسية</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+    
+    <!-- Top Ad Slot -->
+    <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+    <!-- Tool Header -->
+    <div class="text-center mb-8">
+      <h1 class="text-2xl md:text-4xl font-extrabold text-slate-900 mb-3">حاسبة تكلفة بنزين الرحلة (مصر والسعودية)</h1>
+      <p class="text-slate-600 text-sm md:text-base max-w-2xl mx-auto">
+        خطط لرحلتك القادمة بدقة! احسب كمية وقود السيارة التقديرية، التكلفة الإجمالية بالريال أو الجنيه، ومشاركة التكلفة بين الركاب.
+      </p>
+    </div>
+
+    <!-- Interactive Calculator Card -->
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 md:p-8 mb-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Controls Section -->
+        <div class="space-y-5">
+          
+          <!-- Country & Fuel Selection -->
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-2">الدولة ونوع الوقود</label>
+            <select id="countrySelect" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
+              <optgroup label="المملكة العربية السعودية">
+                <option value="ksa-91" data-price="2.18" data-currency="ر.س">السعودية - بنزين 91 (2.18 ر.س)</option>
+                <option value="ksa-95" data-price="2.33" data-currency="ر.س">السعودية - بنزين 95 (2.33 ر.س)</option>
+                <option value="ksa-diesel" data-price="1.15" data-currency="ر.س">السعودية - ديزل (1.15 ر.س)</option>
+              </optgroup>
+              <optgroup label="جمهورية مصر العربية">
+                <option value="egy-80" data-price="13.75" data-currency="ج.م">مصر - بنزين 80 (13.75 ج.م)</option>
+                <option value="egy-92" data-price="15.25" data-currency="ج.م">مصر - بنزين 92 (15.25 ج.م)</option>
+                <option value="egy-95" data-price="17.00" data-currency="ج.م">مصر - بنزين 95 (17.00 ج.م)</option>
+                <option value="egy-diesel" data-price="13.50" data-currency="ج.م">مصر - سولار/ديزل (13.50 ج.م)</option>
+              </optgroup>
+              <option value="custom" data-price="0" data-currency="عملة">سعر مخصص للتر...</option>
+            </select>
+          </div>
+
+          <!-- Custom Fuel Price (Hidden by default) -->
+          <div id="customPriceWrapper" class="hidden">
+            <label class="block text-sm font-bold text-slate-700 mb-2">سعر اللتر المخصص</label>
+            <input type="number" id="customPriceInput" step="0.01" placeholder="أدخل سعر اللتر" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+          </div>
+
+          <!-- Trip Distance -->
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-2">مسافة الرحلة الإجمالية (كم)</label>
+            <input type="number" id="distanceInput" placeholder="مثال: 450" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none font-semibold">
+          </div>
+
+          <!-- Fuel Consumption Rate -->
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <label class="text-sm font-bold text-slate-700">معدل استهلاك السيارة (لتر / 100 كم)</label>
+            </div>
+            <input type="number" id="consumptionInput" value="8.5" step="0.1" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none font-semibold">
+            <div class="flex gap-2 mt-2">
+              <button type="button" onclick="setConsumption(6.0)" class="text-xs bg-slate-100 hover:bg-slate-200 py-1.5 px-3 rounded-lg font-medium transition">اقتصادي (6L)</button>
+              <button type="button" onclick="setConsumption(8.5)" class="text-xs bg-slate-100 hover:bg-slate-200 py-1.5 px-3 rounded-lg font-medium transition">متوسط (8.5L)</button>
+              <button type="button" onclick="setConsumption(12.0)" class="text-xs bg-slate-100 hover:bg-slate-200 py-1.5 px-3 rounded-lg font-medium transition">مرتفع/SUV (12L)</button>
+            </div>
+          </div>
+
+          <!-- Passengers Split -->
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-2">عدد المسافرين (تقسيم التكلفة)</label>
+            <input type="number" id="passengersInput" value="1" min="1" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none font-semibold">
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex gap-3 pt-2">
+            <button id="calcBtn" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg shadow-emerald-600/20 transition duration-200">احسب التكلفة</button>
+            <button id="resetBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold py-3 px-4 rounded-xl transition">إعادة ضبط</button>
+          </div>
+
+        </div>
+
+        <!-- Output / Results Section -->
+        <div class="bg-slate-900 text-white rounded-xl p-6 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-2xl"></div>
+          
+          <div>
+            <h2 class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-6 border-b border-slate-800 pb-3">ملخص تكلفة السفر</h2>
+            
+            <div class="space-y-6">
+              <div>
+                <span class="text-slate-400 text-sm block mb-1">التكلفة الإجمالية للرحلة:</span>
+                <div class="text-3xl md:text-4xl font-extrabold text-emerald-400 flex items-baseline gap-2">
+                  <span id="resTotalCost">0.00</span>
+                  <span id="resCurrency" class="text-lg font-normal text-slate-300">ر.س</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 border-t border-slate-800 pt-4">
+                <div>
+                  <span class="text-slate-400 text-xs block mb-1">وقود السيارة المطلوب:</span>
+                  <span id="resLiters" class="text-xl font-bold text-white">0.0</span> <span class="text-xs text-slate-400">لتر</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 text-xs block mb-1">تكلفة الفرد الواحد:</span>
+                  <span id="resPerPerson" class="text-xl font-bold text-emerald-300">0.00</span> <span id="resCurrencyPerson" class="text-xs text-slate-400">ر.س</span>
+                </div>
+              </div>
+
+              <div class="bg-slate-800/60 p-3 rounded-lg border border-slate-700/50 text-xs text-slate-300 space-y-1">
+                <p>• سعر اللتر المعتمد: <span id="resUnitPrice" class="font-bold text-white">0</span></p>
+                <p>• استهلاك الوقود: <span id="resRate" class="font-bold text-white">0</span> لتر / 100 كم</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Copy Button -->
+          <div class="mt-6 pt-4 border-t border-slate-800">
+            <button id="copyBtn" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 text-sm transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+              <span>نسخ النتيجة والتفاصيل</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SEO Content & Guide -->
+    <article class="prose prose-slate max-w-none bg-white rounded-2xl p-6 md:p-8 border border-slate-100 shadow-sm space-y-6">
+      <h2 class="text-xl md:text-2xl font-bold text-slate-900 border-r-4 border-emerald-600 pr-3">كيف تحسب تكلفة البنزين لرحلتك بالسيارة؟</h2>
+      <p class="text-slate-600 leading-relaxed text-sm md:text-base">
+        تعتبر حاسبة تكلفة بنزين الرحلة أداة أساسية لكل من يخطط للسفر بالسيارة بين المدن في مصر أو المملكة العربية السعودية. تساعدك الأداة على تقدير الميزانية المطلوبة للوقود مسبقاً وتجنب المفاجآت على الطريق.
+      </p>
+
+      <h3 class="text-lg font-bold text-slate-800">المعادلة الرياضية لحساب البنزين:</h3>
+      <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 font-mono text-xs md:text-sm text-slate-700 space-y-2">
+        <p>1. كمية الوقود (لتر) = (المسافة الإجمالية بالكيلومتر ÷ 100) × معدل استهلاك السيارة (لتر/100 كم)</p>
+        <p>2. التكلفة الإجمالية = كمية الوقود (لتر) × سعر لتر البنزين</p>
+        <p>3. نصيب الشخص = التكلفة الإجمالية ÷ عدد الركاب</p>
+      </div>
+
+      <h3 class="text-lg font-bold text-slate-800">نصائح لتقليل استهلاك الوقود أثناء السفر:</h3>
+      <ul class="list-disc list-inside text-slate-600 text-sm md:text-base space-y-2">
+        <li><strong>السرعة المنتظمة:</strong> القيادة بسرعة بين 90 إلى 110 كم/ساعة توفر حتى 20% من استهلاك البنزين مقارنة بالسرعات العالية.</li>
+        <li><strong>ضغط الإطارات:</strong> التأكد من ضبط ضغط الهواء في الإطارات حسب توصية المصنع يقلل من مقاومة الدوران واستهلاك الوقود.</li>
+        <li><strong>تخفيف الوزن:</strong> إزالة الأمتعة غير الضرورية من حقيبة السيارة تساهم بشكل مباشر في تخفيف الحمل على المحرك.</li>
+        <li><strong>استخدام مكيف الهواء بذكاء:</strong> على الطرق السريعة، إغلاق النوافذ وتشغيل المكيف أكثر كفاءة في إيروديناميكية السيارة من فتح النوافذ.</li>
+      </ul>
+    </article>
+
+    <!-- FAQ Section -->
+    <section class="mt-10 bg-white rounded-2xl p-6 md:p-8 border border-slate-100 shadow-sm">
+      <h2 class="text-xl font-bold text-slate-900 mb-6">الأسئلة الشائعة حول حساب وقود السفر</h2>
+      <div class="space-y-4">
+        <div class="border-b border-slate-100 pb-4">
+          <h3 class="font-bold text-slate-800 text-base mb-2">كيف أعرف معدل استهلاك سيارتي للبنزين؟</h3>
+          <p class="text-slate-600 text-sm">يمكنك معرفة ذلك من شاشة المعلومات بجراب السيارة (Trip Computer)، أو بملء الخزان بالكامل وصفر عداد الرحلات، ثم عند إعادة الملء اقسم عدد اللترات على المسافة المقطوعة واضرب في 100.</p>
+        </div>
+        <div class="border-b border-slate-100 pb-4">
+          <h3 class="font-bold text-slate-800 text-base mb-2">هل تختلف أسعار البنزين المعتمدة في الحاسبة؟</h3>
+          <p class="text-slate-600 text-sm">نعم، نحدث أسعار الوقود بشكل دوري وفق التسعير الرسمي في السعودية (شركة أرامكو) وفي مصر (لجنة التسعير التلقائي للمنتجات البترولية). كما يمكنك اختيار "سعر مخصص" لكتابة السعر يدويًا.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Ad Slot -->
+    <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+  <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">أدوات مجانية أخرى قد تهمك</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/aspect-ratio-calculator-for-video/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Design Tools</div><div class="font-bold text-slate-800 text-sm mb-1">Aspect Ratio Calculator for Video & Image Dimensions</div><div class="text-xs text-slate-500">Calculate missing video or image widths, heights, and maintain correct aspect ratios (16:9, 4:3, 21:9) instantly with this free client-side tool.</div></a><a href="/calculate-personal-loan-installment-egypt-saudi/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Financial Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حساب قسط القرض الشخصي في مصر والسعودية</div><div class="text-xs text-slate-500">أداة مجانية وسريعة لحساب الأقساط الشهرية للقروض الشخصية والتمويل في البنوك المصرية والسعودية بدقة.</div></a><a href="/calculate-text-to-speech-duration/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Content Tools</div><div class="font-bold text-slate-800 text-sm mb-1">Text to Speech Duration Calculator</div><div class="text-xs text-slate-500">Calculate how long your text will take to be read aloud based on average speaking speeds. Perfect for podcasters, video creators, and accessibility planning.</div></a><a href="/calculate-expected-weight-loss-duration/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">الصحة والرشاقة</div><div class="font-bold text-slate-800 text-sm mb-1">حسابة مدة خسارة الوزن المتوقعة - خطتك للوصول للوزن المثالي</div><div class="text-xs text-slate-500">أداة مجانية دقيقة لحساب الوقت المتوقع للوصول إلى الوزن المطلوب بناءً على معدل الحرق والنشاط اليومي في مصر والسعودية.</div></a></div></section>
+</main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 text-center text-sm">
+    <div class="max-w-5xl mx-auto px-4">
+      <p>© جميع الحقوق محفوظة - حاسبة وقود الرحلات مصر والسعودية</p>
+    </div>
+  </footer>
+
+  <!-- Client JavaScript -->
+  <script>
+    const countrySelect = document.getElementById('countrySelect');
+    const customPriceWrapper = document.getElementById('customPriceWrapper');
+    const customPriceInput = document.getElementById('customPriceInput');
+    const distanceInput = document.getElementById('distanceInput');
+    const consumptionInput = document.getElementById('consumptionInput');
+    const passengersInput = document.getElementById('passengersInput');
+    
+    const resTotalCost = document.getElementById('resTotalCost');
+    const resCurrency = document.getElementById('resCurrency');
+    const resLiters = document.getElementById('resLiters');
+    const resPerPerson = document.getElementById('resPerPerson');
+    const resCurrencyPerson = document.getElementById('resCurrencyPerson');
+    const resUnitPrice = document.getElementById('resUnitPrice');
+    const resRate = document.getElementById('resRate');
+
+    countrySelect.addEventListener('change', function() {
+      if (this.value === 'custom') {
+        customPriceWrapper.classList.remove('hidden');
+      } else {
+        customPriceWrapper.classList.add('hidden');
+      }
+      calculate();
+    });
+
+    function setConsumption(val) {
+      consumptionInput.value = val;
+      calculate();
+    }
+
+    function calculate() {
+      const distance = parseFloat(distanceInput.value) || 0;
+      const consumption = parseFloat(consumptionInput.value) || 0;
+      const passengers = Math.max(1, parseInt(passengersInput.value) || 1);
+      
+      let unitPrice = 0;
+      let currency = 'ر.س';
+
+      if (countrySelect.value === 'custom') {
+        unitPrice = parseFloat(customPriceInput.value) || 0;
+        currency = 'عملة';
+      } else {
+        const selectedOption = countrySelect.options[countrySelect.selectedIndex];
+        unitPrice = parseFloat(selectedOption.getAttribute('data-price')) || 0;
+        currency = selectedOption.getAttribute('data-currency') || 'ر.س';
+      }
+
+      const totalLiters = (distance / 100) * consumption;
+      const totalCost = totalLiters * unitPrice;
+      const costPerPerson = totalCost / passengers;
+
+      resTotalCost.textContent = totalCost.toFixed(2);
+      resCurrency.textContent = currency;
+      resCurrencyPerson.textContent = currency;
+      resLiters.textContent = totalLiters.toFixed(1);
+      resPerPerson.textContent = costPerPerson.toFixed(2);
+      resUnitPrice.textContent = unitPrice + ' ' + currency;
+      resRate.textContent = consumption;
+    }
+
+    [distanceInput, consumptionInput, passengersInput, customPriceInput].forEach(el => {
+      el.addEventListener('input', calculate);
+    });
+
+    document.getElementById('calcBtn').addEventListener('click', calculate);
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      distanceInput.value = '';
+      consumptionInput.value = '8.5';
+      passengersInput.value = '1';
+      countrySelect.selectedIndex = 0;
+      customPriceWrapper.classList.add('hidden');
+      calculate();
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const cost = resTotalCost.textContent;
+      const curr = resCurrency.textContent;
+      const liters = resLiters.textContent;
+      const perPerson = resPerPerson.textContent;
+      const dist = distanceInput.value || '0';
+      
+      const textToCopy = `ملخص تكلفة رحلة السيارة:\n- المسافة: ${dist} كم\n- الوقود المطلوب: ${liters} لتر\n- التكلفة الإجمالية: ${cost} ${curr}\n- حصة الفرد (${passengersInput.value} ركاب): ${perPerson} ${curr}`;
+      
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        alert('تم نسخ تفاصيل الرحلة بنجاح!');
+      }).catch(() => {
+        alert('تعذر النسخ، يرجى النسخ يدويًا.');
+      });
+    });
+  </script>
+  <script src="/ads.js"></script>
+</body>
+</html>
