@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Aspect Ratio Padding Percentage Calculator</title>
+    <meta name="description" content="Calculate the exact CSS padding-bottom percentage for maintaining responsive iframe, video, and image aspect ratios in web design. Instant client-side tool.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a padding-bottom percentage hack?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a traditional CSS technique used to maintain a consistent aspect ratio for responsive elements (like videos or images) by calculating padding-bottom as a percentage of the parent element's width."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate padding percentage for 16:9?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the height by the width and multiply by 100. For a 16:9 ratio, (9 / 16) * 100 = 56.25%."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+    <header class="bg-white border-b border-slate-200 py-4 px-6">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <a href="/" class="text-indigo-600 font-semibold hover:underline text-sm">&larr; Home</a>
+            <span class="text-xs font-medium px-2.5 py-1 bg-indigo-50 text-indigo-700 rounded-full">Web Dev Tool</span>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+        <!-- Top Ad Slot -->
+        <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">CSS Aspect Ratio Padding Calculator</h1>
+            <p class="text-slate-600 mb-6 text-sm md:text-base">Generate the exact CSS rules needed for responsive containers using the padding-bottom percentage method.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Width (px)</label>
+                    <input type="number" id="widthInput" value="16" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Height (px)</label>
+                    <input type="number" id="heightInput" value="9" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <button onclick="setPreset(16, 9)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium transition">16:9 (Widescreen)</button>
+                <button onclick="setPreset(4, 3)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium transition">4:3 (Standard)</button>
+                <button onclick="setPreset(1, 1)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium transition">1:1 (Square)</button>
+                <button onclick="setPreset(21, 9)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium transition">21:9 (Ultrawide)</button>
+            </div>
+
+            <div class="bg-slate-900 text-slate-100 rounded-xl p-4 relative mb-6 font-mono text-sm overflow-x-auto">
+                <pre id="cssOutput">.responsive-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+}
+.responsive-container > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}</pre>
+                <div class="absolute top-3 right-3 flex gap-2">
+                    <button id="copyBtn" onclick="copyCode()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded text-xs font-sans font-medium transition">Copy CSS</button>
+                    <button onclick="resetForm()" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-1 rounded text-xs font-sans font-medium transition">Reset</button>
+                </div>
+            </div>
+
+            <div id="toast" class="hidden text-emerald-600 text-xs font-medium mb-4">CSS successfully copied to clipboard!</div>
+        </div>
+
+        <!-- SEO Guide & FAQ Section -->
+        <section class="mt-12 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">Understanding CSS Aspect Ratios</h2>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                While modern CSS now supports the native <code>aspect-ratio</code> property, legacy codebases and older email templates often rely on the padding-bottom percentage trick. This tool quickly translates any pixel dimension ratio into the precise percentage required to maintain fluid responsiveness without layout shift.
+            </p>
+            
+            <h3 class="text-lg font-semibold text-slate-900 mt-6 mb-3">Frequently Asked Questions</h3>
+            <div class="space-y-4 text-sm">
+                <div>
+                    <h4 class="font-medium text-slate-800">Why use padding-bottom for aspect ratios?</h4>
+                    <p class="text-slate-600">In CSS, percentage values set for padding-top or padding-bottom are calculated based on the <em>width</em> of the containing block, making it ideal for scalable proportional boxes.</p>
+                </div>
+                <div>
+                    <h4 class="font-medium text-slate-800">Is this tool free to use?</h4>
+                    <p class="text-slate-600">Yes, 100% free and runs directly in your browser client-side without sending data to any server.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Ad Slot -->
+        <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+    <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">More Free Online Tools</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/calculate-text-to-speech-duration/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Content Tools</div><div class="font-bold text-slate-800 text-sm mb-1">Text to Speech Duration Calculator</div><div class="text-xs text-slate-500">Calculate how long your text will take to be read aloud based on average speaking speeds. Perfect for podcasters, video creators, and accessibility planning.</div></a><a href="/calculate-inheritance-shares-islamic/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حساب الميراث الشرعي بدقة - حاسبة توزيع التركات مجاناً</div><div class="text-xs text-slate-500">أداة مجانية لحساب وتوزيع الميراث الشرعي حسب الفقه الإسلامي بدقة عالية في مصر والسعودية. احسب نصيب الورثة من الورث بسهولة.</div></a><a href="/base64-image-encoder/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Developer Tools</div><div class="font-bold text-slate-800 text-sm mb-1">Base64 Image Encoder | Convert Images to Base64 Online</div><div class="text-xs text-slate-500">Free online client-side tool to convert PNG, JPG, and SVG images into Base64 strings. Instantly generate data URIs for HTML and CSS with copy and reset features.</div></a><a href="/calculate-reading-time-and-word-count/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Productivity</div><div class="font-bold text-slate-800 text-sm mb-1">Reading Time & Word Count Calculator | Free Online Tool</div><div class="text-xs text-slate-500">Instantly calculate word count, character count, sentence count, and estimated reading time for your essays, blog posts, and articles with our free online tool.</div></a></div></section>
+</main>
+
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+        <p>&copy; 2026 Aspect Ratio Calculator. Built for web developers.</p>
+    </footer>
+
+    <script>
+        const widthInput = document.getElementById('widthInput');
+        const heightInput = document.getElementById('heightInput');
+        const cssOutput = document.getElementById('cssOutput');
+        const toast = document.getElementById('toast');
+
+        function calculate() {
+            const w = parseFloat(widthInput.value) || 1;
+            const h = parseFloat(heightInput.value) || 1;
+            const percentage = ((h / w) * 100).toFixed(4);
+
+            cssOutput.textContent = `.responsive-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: ${percentage}%;
+}
+.responsive-container > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}`;
+        }
+
+        function setPreset(w, h) {
+            widthInput.value = w;
+            heightInput.value = h;
+            calculate();
+        }
+
+        function copyCode() {
+            navigator.clipboard.writeText(cssOutput.textContent);
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2500);
+        }
+
+        function resetForm() {
+            widthInput.value = 16;
+            heightInput.value = 9;
+            calculate();
+            toast.classList.add('hidden');
+        }
+
+        widthInput.addEventListener('input', calculate);
+        heightInput.addEventListener('input', calculate);
+    </script>
+    <script src="/ads.js"></script>
+</body>
+</html>
