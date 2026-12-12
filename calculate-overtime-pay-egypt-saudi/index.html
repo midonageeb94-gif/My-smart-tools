@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة العمل الإضافي (الأوفر تايم) - مصر والسعودية</title>
+  <meta name="description" content="احسب أجر ساعات العمل الإضافية (الأوفر تايم) بدقة وفقاً لنظام العمل السعودي وقانون العمل المصري. أداة مجانية وسريعة لحساب مستحقات الأوفر تايم.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "كيف يتم حساب ساعة العمل الإضافي في نظام العمل السعودي؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "وفقاً للمادة 107 من نظام العمل السعودي، يستحق العامل عن ساعات العمل الإضافية أجراً إضافياً يوازي أجر الساعة مضافاً إليه 50% من أجره الأساسي (أي 150% من قيمة الساعة العادية)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "كيف يتم حساب الأوفر تايم في قانون العمل المصري؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "وفقاً لقانون العمل المصري رقم 12 لسنة 2003، يستحق العامل 35% إضافية عن ساعات العمل النهارية، و70% إضافية عن ساعات العمل الليلية، و100% إضافية (أجر مضاعف) في الإجازات والعطلات الرسمية."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "هل يتم احتساب الأوفر تايم على الراتب الأساسي أم الإجمالي؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "في غالبية الأنظمة العمالية بما فيها النظام السعودي والمصري، يتم احتساب أجر العمل الإضافي بناءً على الأجر الأساسي للعامل ما لم ينص عقد العمل أو لوائح الشركة الداخلية على خلاف ذلك لصالح العامل."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- Header / Nav -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2 text-indigo-600 font-bold text-xl hover:text-indigo-700 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 00-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+        <span>الرئيسية</span>
+      </a>
+      <span class="text-xs font-semibold px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full border border-indigo-100">
+        محدث وفقاً للقوانين الحالية
+      </span>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+    <!-- Page Title -->
+    <div class="text-center mb-6">
+      <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">حاسبة العمل الإضافي (الأوفر تايم)</h1>
+      <p class="text-slate-600 text-sm md:text-base max-w-2xl mx-auto">
+        احسب مستحقات العمل الإضافي بدقة وفقاً لنظام العمل في المملكة العربية السعودية وجمهورية مصر العربية.
+      </p>
+    </div>
+
+    <!-- Top Ad Slot -->
+    <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">
+      Ad Space
+    </div>
+
+    <!-- Calculator Card -->
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 md:p-8 mb-10">
+      
+      <!-- Country Selector Tabs -->
+      <div class="mb-6">
+        <label class="block text-sm font-bold text-slate-700 mb-2">اختر الدولة / قانون العمل:</label>
+        <div class="grid grid-cols-2 gap-3 p-1 bg-slate-100 rounded-xl">
+          <button type="button" id="btn-saudi" onclick="setCountry('saudi')" class="py-2.5 px-4 rounded-lg font-bold text-sm transition-all shadow-sm bg-indigo-600 text-white">
+            🇸🇦 السعودية (نظام العمل)
+          </button>
+          <button type="button" id="btn-egypt" onclick="setCountry('egypt')" class="py-2.5 px-4 rounded-lg font-bold text-sm transition-all text-slate-600 hover:text-slate-900">
+            🇪🇬 مصر (قانون العمل 12)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Form Controls -->
+        <div class="space-y-4">
+          <div>
+            <label for="salary" class="block text-sm font-bold text-slate-700 mb-1">
+              الراتب الأساسي الشهري (<span id="currency-label">ريال</span>)
+            </label>
+            <input type="number" id="salary" placeholder="مثال: 5000" min="0" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+          </div>
+
+          <div>
+            <label for="work-hours" class="block text-sm font-bold text-slate-700 mb-1">
+              عدد ساعات العمل الشهرية العادية
+            </label>
+            <input type="number" id="work-hours" value="208" min="1" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+            <span class="text-xs text-slate-400 mt-1 block">(افتراضي: 208 ساعة = 8 ساعات يومياً × 26 يوم)</span>
+          </div>
+
+          <!-- Dynamic Overtime Hours Inputs -->
+          <div id="saudi-inputs" class="space-y-4">
+            <div>
+              <label for="saudi-hours" class="block text-sm font-bold text-slate-700 mb-1">
+                إجمالي ساعات العمل الإضافي
+              </label>
+              <input type="number" id="saudi-hours" placeholder="0" min="0" value="0" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+              <span class="text-xs text-slate-500 mt-1 block">تُحسب كافة الساعات بنسبة 150% من أجر الساعة</span>
+            </div>
+          </div>
+
+          <div id="egypt-inputs" class="space-y-4 hidden">
+            <div>
+              <label for="egypt-day-hours" class="block text-sm font-bold text-slate-700 mb-1">
+                ساعات إضافية نهارية (+35%)
+              </label>
+              <input type="number" id="egypt-day-hours" placeholder="0" min="0" value="0" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+            </div>
+            <div>
+              <label for="egypt-night-hours" class="block text-sm font-bold text-slate-700 mb-1">
+                ساعات إضافية ليلية (+70%)
+              </label>
+              <input type="number" id="egypt-night-hours" placeholder="0" min="0" value="0" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+            </div>
+            <div>
+              <label for="egypt-holiday-hours" class="block text-sm font-bold text-slate-700 mb-1">
+                ساعات العطلات والإجازات الرسمية (+100%)
+              </label>
+              <input type="number" id="egypt-holiday-hours" placeholder="0" min="0" value="0" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex gap-3 pt-2">
+            <button type="button" onclick="calculate()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl transition-colors shadow-lg shadow-indigo-200 flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+              احسب المستحقات
+            </button>
+            <button type="button" onclick="resetForm()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold py-3 px-4 rounded-xl transition-colors">
+              إعادة ضبط
+            </button>
+          </div>
+        </div>
+
+        <!-- Output Box -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-200 flex items-center gap-2">
+              <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              ملخص الحسابات
+            </h3>
+            
+            <div class="space-y-3">
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-slate-600">أجر الساعة العادية:</span>
+                <span id="hourly-rate" class="font-bold text-slate-800">0 <span class="curr">ريال</span></span>
+              </div>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-slate-600">إجمالي ساعات الإضافي:</span>
+                <span id="total-ot-hours" class="font-bold text-slate-800">0 ساعة</span>
+              </div>
+              <div class="flex justify-between items-center text-sm pt-2 border-t border-slate-200">
+                <span class="text-slate-700 font-semibold">مستحقات الأوفر تايم:</span>
+                <span id="ot-pay" class="font-extrabold text-indigo-600 text-lg">0 <span class="curr">ريال</span></span>
+              </div>
+              <div class="flex justify-between items-center text-sm pt-2 border-t border-slate-200">
+                <span class="text-slate-900 font-extrabold">إجمالي الراتب الأخير:</span>
+                <span id="total-salary" class="font-black text-emerald-600 text-xl">0 <span class="curr">ريال</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200">
+            <button type="button" id="btn-copy" onclick="copyResults()" class="w-full bg-white border border-slate-300 hover:border-indigo-500 text-slate-700 font-bold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 text-sm shadow-sm">
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+              نسخ التقرير
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-10 space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900 border-r-4 border-indigo-600 pr-3">طريقة حساب أجر العمل الإضافي (الأوفر تايم)</h2>
+      
+      <div class="text-slate-600 leading-relaxed text-sm md:text-base space-y-4">
+        <p>
+          تعتبر حاسبة العمل الإضافي أداة أساسية لكل من الموظفين وأصحاب الأعمال لضمان احتساب المستحقات المالية بدقة وتجنب أي خلافات عمالية. وتختلف معادلة الحساب بحسب قانون العمل في كل دولة:
+        </p>
+        
+        <h3 class="text-lg font-bold text-slate-800 pt-2">1. حساب العمل الإضافي في السعودية (نظام العمل)</h3>
+        <ul class="list-disc list-inside space-y-2 pr-2 text-slate-700">
+          <li><strong>أجر الساعة العادية:</strong> الراتب الأساسي ÷ 208 ساعة (في حال العمل 8 ساعات يومياً).</li>
+          <li><strong>أجر ساعة الأوفر تايم:</strong> (أجر الساعة العادية × 1.5).</li>
+          <li>تُحسب جميع الساعات الإضافية سواء كانت نهارية، ليلية أو في أيام العطلات الأسبوعية بنفس النسبة (150%).</li>
+        </ul>
+
+        <h3 class="text-lg font-bold text-slate-800 pt-2">2. حساب العمل الإضافي في مصر (قانون العمل 12 لسنة 2003)</h3>
+        <ul class="list-disc list-inside space-y-2 pr-2 text-slate-700">
+          <li><strong>الساعات النهارية:</strong> أجر الساعة العادية + 35% إضافة (إجمالي 135%).</li>
+          <li><strong>الساعات الليلية:</strong> أجر الساعة العادية + 70% إضافة (إجمالي 170%).</li>
+          <li><strong>العمل في العطلات والإجازات الرسمية:</strong> أجر الساعة العادية + 100% إضافة (أجر مضاعف 200%).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-10">
+      <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">الأسئلة الشائعة حول العمل الإضافي</h2>
+      <div class="space-y-4">
+        <div class="border border-slate-200 rounded-xl p-4">
+          <h3 class="font-bold text-slate-800 text-base mb-2">كيف يتم حساب ساعة العمل الإضافي في نظام العمل السعودي؟</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">وفقاً للمادة 107 من نظام العمل السعودي، يستحق العامل عن ساعات العمل الإضافية أجراً إضافياً يوازي أجر الساعة مضافاً إليه 50% من أجره الأساسي (أي 150% من قيمة الساعة العادية).</p>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <h3 class="font-bold text-slate-800 text-base mb-2">كيف يتم حساب الأوفر تايم في قانون العمل المصري؟</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">وفقاً لقانون العمل المصري رقم 12 لسنة 2003، يستحق العامل 35% إضافية عن ساعات العمل النهارية، و70% إضافية عن ساعات العمل الليلية، و100% إضافية في الإجازات والعطلات الرسمية.</p>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <h3 class="font-bold text-slate-800 text-base mb-2">هل يتم احتساب الأوفر تايم على الراتب الأساسي أم الإجمالي؟</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">في غالبية الأنظمة العمالية بما فيها النظام السعودي والمصري، يتم احتساب أجر العمل الإضافي بناءً على الأجر الأساسي للعامل ما لم ينص عقد العمل على خلاف ذلك لصالح العامل.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Ad Slot -->
+    <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">
+      Ad Space
+    </div>
+  <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">أدوات مجانية أخرى قد تهمك</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/calculate-expected-salary-after-raise/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Financial Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حساب الراتب المتوقع بعد الزيادة السنوية</div><div class="text-xs text-slate-500">أداة مجانية لحساب الراتب المتوقع بعد الزيادة السنوية أو نسبة العلاوة المقررة في مصر والسعودية بدقة وسرعة.</div></a><a href="/arabic-tashkeel-remover/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">أدوات النصوص</div><div class="font-bold text-slate-800 text-sm mb-1">إزالة التشكيل وتنظيف النصوص العربية</div><div class="text-xs text-slate-500">احذف الحركات الإعرابية، الكشيدة، والمسافات الزائدة، ووحّد الهمزات بضغطة زر واحدة.</div></a><a href="/calculate-protein-intake-for-muscle-building/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Health & Fitness</div><div class="font-bold text-slate-800 text-sm mb-1">حساب احتياج البروتين لبناء المسامير وتضخيم العضلات</div><div class="text-xs text-slate-500">أداة مجانية لحساب كمية البروتين اليومية اللازمة لتضخيم العضلات أو خسارة الدهون بناءً على وزن الجسم ومستوى النشاط البدني في مصر والسعودية.</div></a><a href="/calculate-aspect-ratio-padding-percentage/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Web Development</div><div class="font-bold text-slate-800 text-sm mb-1">CSS Aspect Ratio Padding Percentage Calculator</div><div class="text-xs text-slate-500">Easily calculate the CSS padding-bottom percentage for maintaining responsive aspect ratios in legacy web layouts. Free, instant, and client-side tool.</div></a></div></section>
+</main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-slate-500 text-sm">
+    <p>© 2023 حاسبة العمل الإضافي - جميع الحقوق محفوظة</p>
+  </footer>
+
+  <!-- App Script -->
+  <script>
+    let currentCountry = 'saudi';
+
+    function setCountry(country) {
+      currentCountry = country;
+      const btnSaudi = document.getElementById('btn-saudi');
+      const btnEgypt = document.getElementById('btn-egypt');
+      const saudiInputs = document.getElementById('saudi-inputs');
+      const egyptInputs = document.getElementById('egypt-inputs');
+      const currencyLabels = document.querySelectorAll('.curr, #currency-label');
+
+      if (country === 'saudi') {
+        btnSaudi.className = 'py-2.5 px-4 rounded-lg font-bold text-sm transition-all shadow-sm bg-indigo-600 text-white';
+        btnEgypt.className = 'py-2.5 px-4 rounded-lg font-bold text-sm transition-all text-slate-600 hover:text-slate-900';
+        saudiInputs.classList.remove('hidden');
+        egyptInputs.classList.add('hidden');
+        currencyLabels.forEach(el => el.textContent = 'ريال');
+      } else {
+        btnEgypt.className = 'py-2.5 px-4 rounded-lg font-bold text-sm transition-all shadow-sm bg-indigo-600 text-white';
+        btnSaudi.className = 'py-2.5 px-4 rounded-lg font-bold text-sm transition-all text-slate-600 hover:text-slate-900';
+        egyptInputs.classList.remove('hidden');
+        saudiInputs.classList.add('hidden');
+        currencyLabels.forEach(el => el.textContent = 'جنيه');
+      }
+      calculate();
+    }
+
+    function calculate() {
+      const salary = parseFloat(document.getElementById('salary').value) || 0;
+      const workHours = parseFloat(document.getElementById('work-hours').value) || 208;
+
+      if (salary <= 0 || workHours <= 0) {
+        updateOutput(0, 0, 0, salary);
+        return;
+      }
+
+      const hourlyRate = salary / workHours;
+      let totalOtHours = 0;
+      let totalOtPay = 0;
+
+      if (currentCountry === 'saudi') {
+        const otHours = parseFloat(document.getElementById('saudi-hours').value) || 0;
+        totalOtHours = otHours;
+        totalOtPay = otHours * (hourlyRate * 1.5);
+      } else {
+        const dayHours = parseFloat(document.getElementById('egypt-day-hours').value) || 0;
+        const nightHours = parseFloat(document.getElementById('egypt-night-hours').value) || 0;
+        const holidayHours = parseFloat(document.getElementById('egypt-holiday-hours').value) || 0;
+
+        totalOtHours = dayHours + nightHours + holidayHours;
+        const dayPay = dayHours * (hourlyRate * 1.35);
+        const nightPay = nightHours * (hourlyRate * 1.70);
+        const holidayPay = holidayHours * (hourlyRate * 2.00);
+
+        totalOtPay = dayPay + nightPay + holidayPay;
+      }
+
+      updateOutput(hourlyRate, totalOtHours, totalOtPay, salary + totalOtPay);
+    }
+
+    function updateOutput(hourlyRate, otHours, otPay, totalSalary) {
+      const currency = currentCountry === 'saudi' ? 'ريال' : 'جنيه';
+      document.getElementById('hourly-rate').innerHTML = `${hourlyRate.toFixed(2)} <span class="curr">${currency}</span>`;
+      document.getElementById('total-ot-hours').textContent = `${otHours} ساعة`;
+      document.getElementById('ot-pay').innerHTML = `${otPay.toFixed(2)} <span class="curr">${currency}</span>`;
+      document.getElementById('total-salary').innerHTML = `${totalSalary.toFixed(2)} <span class="curr">${currency}</span>`;
+    }
+
+    function resetForm() {
+      document.getElementById('salary').value = '';
+      document.getElementById('work-hours').value = '208';
+      document.getElementById('saudi-hours').value = '0';
+      document.getElementById('egypt-day-hours').value = '0';
+      document.getElementById('egypt-night-hours').value = '0';
+      document.getElementById('egypt-holiday-hours').value = '0';
+      calculate();
+    }
+
+    function copyResults() {
+      const currency = currentCountry === 'saudi' ? 'ريال' : 'جنيه';
+      const countryName = currentCountry === 'saudi' ? 'المملكة العربية السعودية' : 'جمهورية مصر العربية';
+      const hourlyRate = document.getElementById('hourly-rate').innerText;
+      const otHours = document.getElementById('total-ot-hours').innerText;
+      const otPay = document.getElementById('ot-pay').innerText;
+      const totalSalary = document.getElementById('total-salary').innerText;
+
+      const textToCopy = `تقرير حساب العمل الإضافي (${countryName}):
+` +
+        `- أجر الساعة العادية: ${hourlyRate}
+` +
+        `- مجموع ساعات الأوفر تايم: ${otHours}
+` +
+        `- مستحقات العمل الإضافي: ${otPay}
+` +
+        `- إجمالي الراتب المستحق: ${totalSalary}`;
+
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const btn = document.getElementById('btn-copy');
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = `<span class="text-emerald-600 flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> تم النسخ بنجاح!</span>`;
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+        }, 2000);
+      });
+    }
+
+    // Auto calculate on input change
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('input', calculate);
+    });
+  </script>
+  <script src="/ads.js"></script>
+</body>
+</html>
