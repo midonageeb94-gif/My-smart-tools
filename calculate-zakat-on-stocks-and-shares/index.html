@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب زكاة الأسهم والشركات - أداة حساب زكاة الأسهم السعودية والمصرية</title>
+    <meta name="description" content="احسب زكاة الأسهم والمحافظ الاستثمارية بسهولة وبدقة وفقاً للضوابط الشرعية في السعودية ومصر. أداة مجانية سريعة وواضحة.">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "كيف يتم حساب زكاة الأسهم بغرض التجارة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "الأسهم المقتناة بغرض المتاجرة والبيع والشراء السريع تُزكى زكاة عروض التجارة، حيث يُقوّم إجمالي الأسهم بسعر السوق الحالي عند الحول ويُخرج عنها 2.5%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما هي نسبة زكاة الأسهم الاستثمارية للاقتناء؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "إذا كانت الأسهم للاقتناء والاستفادة من أرباحها السنوية وليست للبيع، فإن الزكاة تجب في الأرباح الموزعة فقط إذا بلغ النصاب وحال عليها الحول، بينما تختلف زكاة أصل السهم بحسب إفصاح الشركة."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <header class="bg-white border-b border-slate-200 py-4 px-6">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <a href="/" class="text-emerald-600 font-bold text-lg hover:underline">الرئيسية (Home)</a>
+            <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full font-semibold">أداة مالية شرعية</span>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+        <!-- Top Ad Slot -->
+        <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2 text-center">حساب زكاة الأسهم والمحافظ الاستثمارية</h1>
+        <p class="text-slate-600 text-center mb-8 text-sm md:text-base">أدخل قيمة محفظتك أو أسهمك لحساب المبلغ الواجب إخراجه كزكاة بنسبة 2.5% بسهولة وسرعة.</p>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <div class="space-y-6">
+                <div>
+                    <label for="stockValue" class="block text-sm font-semibold text-slate-700 mb-2">إجمالي قيمة الأسهم بسعر السوق الحالي (ريال / جنيه):</label>
+                    <input type="number" id="stockValue" placeholder="مثال: 50000" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-lg">
+                </div>
+
+                <div>
+                    <label for="dividendsValue" class="block text-sm font-semibold text-slate-700 mb-2">الأرباح النقدية الموزعة والمتبقية (إن وجدت):</label>
+                    <input type="number" id="dividendsValue" placeholder="مثال: 2000" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-lg">
+                </div>
+
+                <div>
+                    <label for="purpose" class="block text-sm font-semibold text-slate-700 mb-2">الغرض من الاستثمار:</label>
+                    <select id="purpose" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-lg bg-white">
+                        <option value="trade">مضاربة وتجارة (تجب الزكاة في الإجمالي)</option>
+                        <option value="hold">استثمار طويل الأجل / اقتناء (الزكاة في الأرباح فقط غالباً)</option>
+                    </select>
+                </div>
+
+                <div class="flex gap-4 pt-2">
+                    <button onclick="calculateZakat()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl transition duration-200 shadow-md shadow-emerald-600/20">
+                        احسب الزكاة الآن
+                    </button>
+                    <button onclick="resetForm()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold py-3.5 px-6 rounded-xl transition duration-200">
+                        إعادة تعيين
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Box -->
+            <div id="resultContainer" class="mt-8 p-6 bg-emerald-50 rounded-xl border border-emerald-100 hidden">
+                <h2 class="text-lg font-bold text-emerald-900 mb-3">نتيجة الحساب:</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-emerald-900">
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-emerald-100">
+                        <span class="block text-xs text-slate-500">وعاء الزكاة الإجمالي:</span>
+                        <span id="totalBase" class="text-xl font-bold text-emerald-700">0</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-emerald-100">
+                        <span class="block text-xs text-slate-500">مقدار الزكاة الواجب إخراجها (2.5%):</span>
+                        <span id="zakatAmount" class="text-xl font-bold text-emerald-700">0</span>
+                    </div>
+                </div>
+                <button onclick="copyResult()" class="mt-4 w-full bg-white border border-emerald-300 text-emerald-700 hover:bg-emerald-100 font-semibold py-2.5 px-4 rounded-lg transition text-sm">
+                    نسخ النتيجة
+                </button>
+            </div>
+        </div>
+
+        <!-- SEO Guide Section -->
+        <article class="mt-12 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">دليلك الشامل لحساب زكاة الأسهم في السوق السعودي والمصري</h2>
+            <p class="text-slate-600 mb-4 leading-relaxed">
+                تعتبر الأسهم وسيلة استثمارية شائعة، وتختلف طريقة إخراج زكاتها باختلاف نية الممول (المستثمر). إذا كنت تشتري الأسهم بغرض المضاربة والبيع المستمر عند ارتفاع الأسعار، فإن حكمها حكم عروض التجارة، ويجب إخراج زكاة بنسبة 2.5% من إجمالي قيمتها السوقية عند حلول الحول.
+            </p>
+            <h3 class="text-lg font-semibold text-slate-800 mb-2">نصائح هامة للمستثمر:</h3>
+            <ul class="list-disc list-inside space-y-2 text-slate-600 mb-6">
+                <li>تأكد من تاريخ اكتمال الحول الهجري لكل محفظة استثمارية.</li>
+                <li>في حال كانت الشركات تخرج الزكاة نيابة عن المساهمين بشكل مباشر (كما في بعض الشركات بالسوق السعودي)، يُراعى خصم النسبة المدفوعة مسبقاً لتفادي ازدواجية الزكاة.</li>
+                <li>استشر دائماً الجهات الرسمية أو الهيئات الشرعية المعتمدة في بلدك للتأكد من التفاصيل الدقيقة.</li>
+            </ul>
+
+            <h3 class="text-lg font-semibold text-slate-800 mb-4">الأسئلة الشائعة (FAQ)</h3>
+            <div class="space-y-4">
+                <div>
+                    <h4 class="font-bold text-slate-700">كيف يتم حساب زكاة الأسهم بغرض التجارة؟</h4>
+                    <p class="text-slate-600 text-sm mt-1">الأسهم المقتناة بغرض المتاجرة والبيع والشراء السريع تُزكى زكاة عروض التجارة، حيث يُقوّم إجمالي الأسهم بسعر السوق الحالي عند الحول ويُخرج عنها 2.5%.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-700">ما هي نسبة زكاة الأسهم الاستثمارية للاقتناء؟</h4>
+                    <p class="text-slate-600 text-sm mt-1">إذا كانت الأسهم للاقتناء والاستفادة من أرباحها السنوية وليست للبيع، فإن الزكاة تجب في الأرباح الموزعة فقط إذا بلغ النصاب وحال عليها الحول.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Bottom Ad Slot -->
+        <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+    <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">أدوات مجانية أخرى قد تهمك</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/pixel-to-rem-converter/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">أدوات المطورين</div><div class="font-bold text-slate-800 text-sm mb-1">متحول وحدات البكسل إلى ريم (PX to REM)</div><div class="text-xs text-slate-500">أداة سريعة ومجانية لمطوري الويب لتحويل قيم البكسل (PX) إلى وحدات REM النسبية والعكس بدقة وسهولة لتصميم متجاوب.</div></a><a href="/calculate-protein-intake-for-muscle-building/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Health & Fitness</div><div class="font-bold text-slate-800 text-sm mb-1">حساب احتياج البروتين لبناء المسامير وتضخيم العضلات</div><div class="text-xs text-slate-500">أداة مجانية لحساب كمية البروتين اليومية اللازمة لتضخيم العضلات أو خسارة الدهون بناءً على وزن الجسم ومستوى النشاط البدني في مصر والسعودية.</div></a><a href="/arabic-word-counter-and-reading-time/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">أدوات النصوص</div><div class="font-bold text-slate-800 text-sm mb-1">حاسبة الكلمات ووقت القراءة العربي</div><div class="text-xs text-slate-500">أداة دقيقة لحساب عدد الكلمات، الحروف، السطور، وتقدير وقت القراءة للنصوص العربية والانجليزية مباشرة في متصفحك.</div></a><a href="/calculate-surface-area-cylinder/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حسب مساحة أسطوانة</div><div class="text-xs text-slate-500">أداة مجانية لحساب المساحة الجانبية والكلية للإسطوانة بدقة وسرعة مع شرح القوانين الرياضية. مستهدفة للبحث في مصر والسعودية.</div></a></div></section>
+</main>
+
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+        <p>© 2025 جميع الحقوق محفوظة - أداة حساب زكاة الأسهم</p>
+    </footer>
+
+    <script>
+        function calculateZakat() {
+            const stockValue = parseFloat(document.getElementById('stockValue').value) || 0;
+            const dividendsValue = parseFloat(document.getElementById('dividendsValue').value) || 0;
+            const purpose = document.getElementById('purpose').value;
+
+            let totalBase = 0;
+
+            if (purpose === 'trade') {
+                totalBase = stockValue + dividendsValue;
+            } else {
+                totalBase = dividendsValue; // للاقتناء الزكاة في الأرباح غالباً
+            }
+
+            const zakatAmount = totalBase * 0.025;
+
+            document.getElementById('totalBase').innerText = totalBase.toLocaleString() + ' وحدة عملة';
+            document.getElementById('zakatAmount').innerText = zakatAmount.toLocaleString() + ' وحدة عملة';
+            
+            document.getElementById('resultContainer').classList.remove('hidden');
+        }
+
+        function resetForm() {
+            document.getElementById('stockValue').value = '';
+            document.getElementById('dividendsValue').value = '';
+            document.getElementById('purpose').selectedIndex = 0;
+            document.getElementById('resultContainer').classList.add('hidden');
+        }
+
+        function copyResult() {
+            const total = document.getElementById('totalBase').innerText;
+            const zakat = document.getElementById('zakatAmount').innerText;
+            const textToCopy = `إجمالي وعاء الزكاة: ${total} \nمقدار الزكاة الواجب إخراجها: ${zakat}`;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert('تم نسخ النتيجة بنجاح!');
+            });
+        }
+    </script>
+    <script src="/ads.js"></script>
+</body>
+</html>
