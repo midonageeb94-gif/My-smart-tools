@@ -1,5 +1,14 @@
 [
   {
+    "slug": "calculate-shipping-cost-between-cities-egypt",
+    "title": "حساب تكلفة الشحن بين المحافظات مصر - أداة تقدير أسعار الشحن",
+    "category": "Tools",
+    "description": "أداة مجانية لحساب وتقدير تكلفة شحن البضائع والطرود بين محافظات مصر المختلفة (القاهرة، الإسكندرية، الصعيد، وغيرها) بناءً على الوزن والمسافة.",
+    "url": "https://mysmarttools.midonageeb94.workers.dev/calculate-shipping-cost-between-cities-egypt/",
+    "created_at": "2026-12-15 11:37",
+    "pub_date_rfc822": "Tue, 15 Dec 2026 11:37:03 +0000"
+  },
+  {
     "slug": "calculate-aspect-ratio-from-dimensions",
     "title": "Aspect Ratio Calculator - Find Image & Video Ratio from Pixels",
     "category": "Design Tools",
