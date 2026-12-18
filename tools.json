@@ -1,5 +1,14 @@
 [
   {
+    "slug": "calculate-savings-target-duration",
+    "title": "حاسبة مدة الوصول لهدف مالي - احسب متى تحقق ادخارك",
+    "category": "Finance Tools",
+    "description": "أداة مجانية لحساب المدة الزمنية المطلوبة للوصول إلى هدفك المالي بناءً على المبلغ المدخر شهرياً ونسبة العائد السنوي المتوقع. مثالية للتخطيط المالي في مصر والسعودية.",
+    "url": "https://mysmarttools.midonageeb94.workers.dev/calculate-savings-target-duration/",
+    "created_at": "2026-12-18 10:44",
+    "pub_date_rfc822": "Fri, 18 Dec 2026 10:44:18 +0000"
+  },
+  {
     "slug": "calculate-inches-to-pixels-at-dpi",
     "title": "Inches to Pixels Converter (DPI/PPI) | Web Design Tool",
     "category": "Web Design Tools",
