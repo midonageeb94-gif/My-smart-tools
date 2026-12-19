@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب كمية غراء السيراميك والبورسلين - حاسبة لاصق السيراميك دقيقة</title>
+    <meta name="description" content="احسب كمية شكائر غراء السيراميك والبورسلين اللازمة لمشروعك بدقة. أداة مجانية لحساب استهلاك لاصق البلاط بالمتر المربع لمصر والسعودية.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "كيف يتم حساب كمية غراء السيراميك بالمتر المربع؟",
+          "-acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يعتمد حساب كمية الغراء (اللاصق) على سمك طبقة الغراء وحجم البلاط، وعادة يتراوح استهلاك المتر المربع بين 4 إلى 6 كجم لسمك 3-4 مم."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كم كيلو غراء يغطي المتر المربع للبورسلين؟",
+          ""@type": "Answer",
+          "text": "البورسلين غالباً ما يتطلب غراء عالي الجودة وبكمية تصل إلى 5-7 كجم للمتر المربع نظراً لعدم مسامية ظهره واحتياجه لتغطية كاملة."
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Main Container -->
+    <div class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
+        
+        <!-- Breadcrumb / Home Link -->
+        <div class="mb-6 text-sm text-slate-500">
+            <a href="/" class="hover:text-blue-600 transition-colors font-medium">الرئيسية</a>
+            <span class="mx-2">/</span>
+            <span class="text-slate-700">حساب كمية غراء السيراميك</span>
+        </div>
+
+        <!-- Top Ad Slot -->
+        <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">
+            Ad Space
+        </div>
+
+        <!-- Header Section -->
+        <header class="text-center mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-3">حساب كمية غراء السيراميك والبورسلين</h1>
+            <p class="text-slate-600 text-sm md:text-base max-w-xl mx-auto">
+                أداة ذكية لمقاولي التشطيبات وأصحاب المنازل لحساب عدد شكائر الغراء اللازمة لتركيب السيراميك والبورسلين بدقة تامة.
+            </p>
+        </header>
+
+        <!-- Calculator Card -->
+        <main class="bg-white border border-slate-200 shadow-sm rounded-2xl p-6 md:p-8 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                
+                <!-- Area Input -->
+                <div>
+                    <label for="area" class="block text-sm font-semibold text-slate-700 mb-2">مساحة المكان (المتر المربع - م²)</label>
+                    <input type="number" id="area" min="1" placeholder="مثال: 50" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-slate-800">
+                </div>
+
+                <!-- Tile Type -->
+                <div>
+                    <label for="tile-type" class="block text-sm font-semibold text-slate-700 mb-2">نوع البلاط</label>
+                    <select id="tile-type" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-slate-800">
+                        <option value="ceramic">سيراميك عادي (استهلاك متوسط)</option>
+                        <option value="porcelain">بورسلين (استهلاك عالي)</option>
+                        <option value="heavy">بلاط ثقيل / واجهات (طبقة سميكة)</option>
+                    </select>
+                </div>
+
+                <!-- Bag Weight -->
+                <div>
+                    <label for="bag-weight" class="block text-sm font-semibold text-slate-700 mb-2">وزن شيكارة الغراء (كجم)</label>
+                    <select id="bag-weight" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-slate-800">
+                        <option value="25">25 كجم (القياسي الشائع)</option>
+                        <option value="20">20 كجم</option>
+                        <option value="40">40 كجم</option>
+                    </select>
+                </div>
+
+                <!-- Safety Margin -->
+                <div>
+                    <label for="margin" class="block text-sm font-semibold text-slate-700 mb-2">نسبة الهالك والفاقد الاحتياطي (%)</label>
+                    <select id="margin" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-slate-800">
+                        <option value="0.05">5% (مساحات مربعة بسيطة)</option>
+                        <option value="0.10" selected>10% (موصى به للأرضيات العادية)</option>
+                        <option value="0.15">15% (قص وتكسير كثير / جدران)</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap gap-4 items-center justify-between pt-4 border-t border-slate-100">
+                <button onclick="calculateAdhesive()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-xl transition-colors shadow-sm w-full md:w-auto">
+                    احسب الكمية الآن
+                </button>
+                <div class="flex gap-3 w-full md:w-auto">
+                    <button onclick="resetForm()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold px-5 py-3 rounded-xl transition-colors flex-1 md:flex-none">
+                        إعادة ضبط
+                    </button>
+                    <button onclick="copyResult()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold px-5 py-3 rounded-xl transition-colors flex-1 md:flex-none">
+                        نسخ النتيجة
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Box -->
+            <div id="result-box" class="hidden mt-8 p-6 bg-blue-50 border border-blue-100 rounded-2xl">
+                <h3 class="text-lg font-bold text-blue-900 mb-3">نتائج الحساب التقديرية:</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-slate-700">
+                    <div class="bg-white p-4 rounded-xl border border-blue-100 shadow-xs">
+                        <span class="block text-xs text-slate-500 mb-1">إجمالي الوزن المطلوب</span>
+                        <span id="total-weight-res" class="text-xl font-bold text-blue-700">0</span> كجم
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-blue-100 shadow-xs">
+                        <span class="block text-xs text-slate-500 mb-1">عدد شكائر الغراء المطلوبة</span>
+                        <span id="total-bags-res" class="text-xl font-bold text-blue-700">0</span> شيكارة
+                    </div>
+                </div>
+            </div>
+        <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">أدوات مجانية أخرى قد تهمك</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/arabic-tashkeel-remover/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">أدوات النصوص</div><div class="font-bold text-slate-800 text-sm mb-1">إزالة التشكيل وتنظيف النصوص العربية</div><div class="text-xs text-slate-500">احذف الحركات الإعرابية، الكشيدة، والمسافات الزائدة، ووحّد الهمزات بضغطة زر واحدة.</div></a><a href="/calculate-protein-intake-for-muscle-building/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Health & Fitness</div><div class="font-bold text-slate-800 text-sm mb-1">حساب احتياج البروتين لبناء المسامير وتضخيم العضلات</div><div class="text-xs text-slate-500">أداة مجانية لحساب كمية البروتين اليومية اللازمة لتضخيم العضلات أو خسارة الدهون بناءً على وزن الجسم ومستوى النشاط البدني في مصر والسعودية.</div></a><a href="/calculate-savings-target-duration/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Finance Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حاسبة مدة الوصول لهدف مالي - احسب متى تحقق ادخارك</div><div class="text-xs text-slate-500">أداة مجانية لحساب المدة الزمنية المطلوبة للوصول إلى هدفك المالي بناءً على المبلغ المدخر شهرياً ونسبة العائد السنوي المتوقع. مثالية للتخطيط المالي في مصر والسعودية.</div></a><a href="/calculate-aspect-ratio-from-dimensions/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Design Tools</div><div class="font-bold text-slate-800 text-sm mb-1">Aspect Ratio Calculator - Find Image & Video Ratio from Pixels</div><div class="text-xs text-slate-500">Easily calculate the aspect ratio of any image or video width and height in pixels. Free online tool with instant results, copy button, and responsive design.</div></a></div></section>
+</main>
+
+        <!-- SEO Guide Section -->
+        <section class="bg-white border border-slate-200 shadow-sm rounded-2xl p-6 md:p-8 mb-8">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">دليل استخدام لاصق السيراميك والبورسلين</h2>
+            <p class="text-slate-600 leading-relaxed mb-4">
+                يعتبر استخدام الغراء الأسمنتي (لاصق السيراميك) هو الطريقة الحديثة والأكثر أماناً لتركيب البلاط والبورسلين مقارنة بالطريقة التقليدية المكونة من الرمل والأسمنت، خاصة في المطابخ والحمامات وعلى الواجهات الحديثة.
+            </p>
+            <h3 class="text-lg font-semibold text-slate-800 mb-2">نصائح لتقليل هالك الغراء:</h3>
+            <ul class="list-disc list-inside text-slate-600 space-y-2 mb-4">
+                <li>تأكد من استواء السطح تماماً قبل التركيب لتفادي وجود فروق سميكة تستهلك كمية إضافية من الغراء.</li>
+                <li>استخدم المالك المسنن (المالج ذو الأسنان) المناسب لحجم البلاطة لتوزيع المادة اللاصقة بشكل متساوٍ.</li>
+                <li>التزم بخلط محتوى الشيكارة بالماء بالنسبة الموصى بها على العبوة للحصول على أفضل قوة التصاق.</li>
+            </ul>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="bg-white border border-slate-200 shadow-sm rounded-2xl p-6 md:p-8 mb-8">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">الأسئلة الشائعة</h2>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="font-semibold text-slate-800 mb-1">كم كيلو غراء يغطي المتر المربع؟</h3>
+                    <p class="text-slate-600 text-sm">يتراوح معدل الاستهلاك العام بين 4 إلى 6 كجم لكل متر مربع في حال كان السطح مستوياً والسمك 3-4 مم.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-slate-800 mb-1">هل تختلف كمية الغراء للبورسلين عن السيراميك؟</h3>
+                    <p class="text-slate-600 text-sm">نعم، البورسلين أثقل وزناً وأقل مسامية، وغالباً ما يتطلب استخدام غراء عالي المقاومة وبتغطية كاملة مما يرفع الاستهلاك قليلاً مقارنة بالسيراميك العادي.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Ad Slot -->
+        <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">
+            Ad Space
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500">
+        <p>© 2025 جميع الحقوق محفوظة - أداة حساب كمية غراء السيراميك</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        function calculateAdhesive() {
+            const area = parseFloat(document.getElementById('area').value);
+            const tileType = document.getElementById('tile-type').value;
+            const bagWeight = parseFloat(document.getElementById('bag-weight').value);
+            const margin = parseFloat(document.getElementById('margin').value);
+
+            if (!area || area <= 0) {
+                alert('الرجاء إدخال مساحة صحيحة أكبر من الصفر.');
+                return;
+            }
+
+            // Consumption rates per m2 (kg)
+            let rate = 5; // Default ceramic
+            if (tileType === 'porcelain') rate = 6;
+            if (tileType === 'heavy') rate = 7.5;
+
+            // Calculate total weight with safety margin
+            const netWeight = area * rate;
+            const totalWeight = netWeight * (1 + margin);
+            
+            // Calculate bags (rounding up to nearest practical fraction or whole bag)
+            const totalBags = Math.ceil(totalWeight / bagWeight);
+
+            // Display results
+            document.getElementById('total-weight-res').innerText = totalWeight.toFixed(1);
+            document.getElementById('total-bags-res').innerText = totalBags;
+            
+            document.getElementById('result-box').classList.remove('hidden');
+            document.getElementById('result-box').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            document.getElementById('area').value = '';
+            document.getElementById('tile-type').selectedIndex = 0;
+            document.getElementById('bag-weight').selectedIndex = 0;
+            document.getElementById('margin').selectedIndex = 1;
+            document.getElementById('result-box').classList.add('hidden');
+        }
+
+        function copyResult() {
+            const weight = document.getElementById('total-weight-res').innerText;
+            const bags = document.getElementById('total-bags-res').innerText;
+            if (weight === '0') {
+                alert('الرجاء حساب الكمية أولاً قبل النسخ.');
+                return;
+            }
+            const textToCopy = `إجمالي وزن غراء السيراميك المطلوب: ${weight} كجم (${bags} شيكارة).`;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert('تم نسخ النتائج بنجاح!');
+            });
+        }
+    </script>
+    <script src="/ads.js"></script>
+</body>
+</html>
