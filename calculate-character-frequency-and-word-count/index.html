@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Frequency & Word Count Analyzer | Free Online Tool</title>
+    <meta name="description" content="Instantly analyze your text with our free online character frequency and word count analyzer. Perfect for writers, SEO experts, and students.">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the character frequency analyzer work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tool counts every character, word, sentence, and paragraph in your input text in real-time, then calculates the exact frequency percentage of each character."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my text stored or saved anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All processing happens entirely within your web browser using client-side JavaScript. Your text never leaves your device."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <header class="bg-white border-b border-slate-200 py-4 px-6">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <a href="/" class="text-indigo-600 font-bold hover:underline text-sm">Home</a>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Text Tools</span>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+        <h1 class="text-3xl font-bold text-slate-900 mb-2 text-center">Character Frequency & Word Count Analyzer</h1>
+        <p class="text-slate-600 text-center mb-6">Paste your text below to instantly check word count, character stats, reading time, and letter frequencies.</p>
+
+        <!-- Top Ad Slot -->
+        <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+        <!-- Tool Container -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <div class="mb-4">
+                <label for="text-input" class="block text-sm font-medium text-slate-700 mb-2">Enter or paste your text:</label>
+                <textarea id="text-input" rows="6" class="w-full p-4 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none resize-y" placeholder="Type or paste text here..."></textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <button id="btn-copy" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2.5 rounded-xl transition text-sm cursor-pointer">Copy Text</button>
+                <button id="btn-reset" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium px-5 py-2.5 rounded-xl transition text-sm cursor-pointer">Reset</button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="text-xs text-slate-500 mb-1">Words</div>
+                    <div id="stat-words" class="text-2xl font-bold text-indigo-600">0</div>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="text-xs text-slate-500 mb-1">Characters</div>
+                    <div id="stat-chars" class="text-2xl font-bold text-indigo-600">0</div>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="text-xs text-slate-500 mb-1">Sentences</div>
+                    <div id="stat-sentences" class="text-2xl font-bold text-indigo-600">0</div>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="text-xs text-slate-500 mb-1">Reading Time</div>
+                    <div id="stat-time" class="text-2xl font-bold text-indigo-600">0s</div>
+                </div>
+            </div>
+
+            <!-- Character Frequency Table -->
+            <div>
+                <h3 class="text-md font-semibold text-slate-800 mb-3">Character Frequency Distribution</h3>
+                <div class="max-h-48 overflow-y-auto border border-slate-200 rounded-xl">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-xs font-semibold text-slate-600">
+                                <th class="p-3 border-b border-slate-200">Character</th>
+                                <th class="p-3 border-b border-slate-200">Count</th>
+                                <th class="p-3 border-b border-slate-200">Frequency</th>
+                            </tr>
+                        </thead>
+                        <tbody id="freq-tbody" class="text-sm text-slate-700">
+                            <tr><td colspan="3" class="p-4 text-center text-slate-400">No text entered yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEO Guide Section -->
+        <section class="mt-12 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-900 mb-3">Why Use a Character Frequency Analyzer?</h2>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">Character frequency and word count tracking is essential for content creators, copywriters, and developers. Whether you are optimizing metadata for search engines, checking SMS character limits, or studying cryptographic letter distributions, having accurate metrics helps ensure precision in your work.</p>
+            <h3 class="text-lg font-semibold text-slate-800 mb-2">Key Metrics Explained</h3>
+            <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                <li><strong>Word Count:</strong> Helps manage article lengths and essay requirements.</li>
+                <li><strong>Character Count:</strong> Vital for strict limits like Twitter/X posts or SEO meta titles and descriptions.</li>
+                <li><strong>Reading Time:</strong> Gives an estimate based on an average reading speed of 200 words per minute.</li>
+            </ul>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="mt-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="font-semibold text-slate-800 text-sm">How does the character frequency analyzer work?</h3>
+                    <p class="text-slate-600 text-sm mt-1">The tool counts every character, word, sentence, and paragraph in your input text in real-time, then calculates the exact frequency percentage of each character.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-slate-800 text-sm">Is my text stored or saved anywhere?</h3>
+                    <p class="text-slate-600 text-sm mt-1">No. All processing happens entirely within your web browser using client-side JavaScript. Your text never leaves your device.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Ad Slot -->
+        <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+    <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">More Free Online Tools</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/aspect-ratio-calculator-for-video/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Design Tools</div><div class="font-bold text-slate-800 text-sm mb-1">Aspect Ratio Calculator for Video & Image Dimensions</div><div class="text-xs text-slate-500">Calculate missing video or image widths, heights, and maintain correct aspect ratios (16:9, 4:3, 21:9) instantly with this free client-side tool.</div></a><a href="/calculate-reading-time-and-word-count/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Productivity</div><div class="font-bold text-slate-800 text-sm mb-1">Reading Time & Word Count Calculator | Free Online Tool</div><div class="text-xs text-slate-500">Instantly calculate word count, character count, sentence count, and estimated reading time for your essays, blog posts, and articles with our free online tool.</div></a><a href="/calculate-protein-intake-for-muscle-building/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Health & Fitness</div><div class="font-bold text-slate-800 text-sm mb-1">حساب احتياج البروتين لبناء المسامير وتضخيم العضلات</div><div class="text-xs text-slate-500">أداة مجانية لحساب كمية البروتين اليومية اللازمة لتضخيم العضلات أو خسارة الدهون بناءً على وزن الجسم ومستوى النشاط البدني في مصر والسعودية.</div></a><a href="/arabic-tashkeel-remover/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">أدوات النصوص</div><div class="font-bold text-slate-800 text-sm mb-1">إزالة التشكيل وتنظيف النصوص العربية</div><div class="text-xs text-slate-500">احذف الحركات الإعرابية، الكشيدة، والمسافات الزائدة، ووحّد الهمزات بضغطة زر واحدة.</div></a></div></section>
+</main>
+
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+        <p>&copy; 2025 Text Tools. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const textInput = document.getElementById('text-input');
+        const statWords = document.getElementById('stat-words');
+        const statChars = document.getElementById('stat-chars');
+        const statSentences = document.getElementById('stat-sentences');
+        const statTime = document.getElementById('stat-time');
+        const freqTbody = document.getElementById('freq-tbody');
+        const btnCopy = document.getElementById('btn-copy');
+        const btnReset = document.getElementById('btn-reset');
+
+        function analyzeText() {
+            const text = textInput.value;
+            const charCount = text.length;
+            
+            // Words calculation
+            const words = text.trim() === '' ? [] : text.trim().split(/\s+/);
+            const wordCount = words.length;
+
+            // Sentences calculation
+            const sentences = text.split(/[.!?]+/).filter(Boolean);
+            const sentenceCount = sentences.length;
+
+            // Reading time (approx 200 words per min)
+            const seconds = Math.ceil((wordCount / 200) * 60);
+
+            statWords.textContent = wordCount.toLocaleString();
+            statChars.textContent = charCount.toLocaleString();
+            statSentences.textContent = sentenceCount.toLocaleString();
+            statTime.textContent = seconds < 60 ? `${seconds}s` : `${Math.floor(seconds/60)}m ${seconds%60}s`;
+
+            // Frequency calculation
+            if (charCount === 0) {
+                freqTbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-slate-400">No text entered yet.</td></tr>`;
+                return;
+            }
+
+            const freqMap = {};
+            for (let char of text) {
+                if (char === ' ') char = '[space]';
+                if (char === '\n') char = '[newline]';
+                freqMap[char] = (freqMap[char] || 0) + 1;
+            }
+
+            const sortedFreq = Object.entries(freqMap).sort((a, b) => b[1] - a[1]);
+
+            let html = '';
+            for (const [char, count] of sortedFreq) {
+                const percentage = ((count / charCount) * 100).toFixed(2) + '%';
+                html += `<tr class="border-b border-slate-100 hover:bg-slate-50">
+                    <td class="p-3 font-mono font-medium text-slate-800">${escapeHtml(char)}</td>
+                    <td class="p-3">${count.toLocaleString()}</td>
+                    <td class="p-3">${percentage}</td>
+                </tr>`;
+            }
+            freqTbody.innerHTML = html;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        textInput.addEventListener('input', analyzeText);
+
+        btnCopy.addEventListener('click', () => {
+            if (!textInput.value) return;
+            navigator.clipboard.writeText(textInput.value);
+            btnCopy.textContent = 'Copied!';
+            setTimeout(() => btnCopy.textContent = 'Copy Text', 2000);
+        });
+
+        btnReset.addEventListener('click', () => {
+            textInput.value = '';
+            analyzeText();
+        });
+    </script>
+    <script src="/ads.js"></script>
+</body>
+</html>
