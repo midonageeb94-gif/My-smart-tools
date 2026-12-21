@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب القسط مع المقدم - مصر والسعودية | احسب قسطك الشهري بسهولة</title>
+    <meta name="description" content="أداة مجانية لحساب قيمة القسط الشهري بناءً على سعر المنتج، قيمة المقدم، نسبة الفائدة، وعدد أشهر التقسيط في مصر والسعودية.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "كيف يتم حساب القسط الشهري مع المقدم؟",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "يتم طرح قيمة المقدم من السعر الإجمالي للمنتج للحصول على مبلغ التمويل المتبقي، ثم إضافة نسبة الفائدة السنوية على المبلغ المتبقي وقسمته على عدد أشهر التقسيط."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "هل الأداة مناسبة للسوق المصري والسعودي؟",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "نعم، الأداة مصممة لتناسب حسابات التقسيط البنكي أو التجاري في كل من مصر والسعودية بالعملات المحلية."
+                }
+            }
+        ]
+    }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Navigation -->
+    <header class="bg-white border-b border-slate-200 py-4 px-6 shadow-sm">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <a href="/" class="text-blue-600 font-bold text-lg hover:underline">الرئيسية (Home)</a>
+            <span class="text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-semibold">أداة مالية</span>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+        
+        <!-- Top Ad Slot -->
+        <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2 text-center">حساب القسط الشهري مع المقدم</h1>
+        <p class="text-slate-600 text-center mb-8">احسب بدقة قيمة الأقساط الشهرية بناءً على المقدم وفترة التقسيط في مصر والسعودية.</p>
+
+        <!-- Calculator Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- Total Price -->
+                <div>
+                    <label for="total-price" class="block text-sm font-semibold text-slate-700 mb-2">إجمالي سعر المنتج / العقار</label>
+                    <input type="number" id="total-price" placeholder="مثال: 50000" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <!-- Down Payment -->
+                <div>
+                    <label for="down-payment" class="block text-sm font-semibold text-slate-700 mb-2">مبلغ المقدم (المبدئي)</label>
+                    <input type="number" id="down-payment" placeholder="مثال: 10000" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <!-- Interest Rate -->
+                <div>
+                    <label for="interest-rate" class="block text-sm font-semibold text-slate-700 mb-2">نسبة الفائدة السنوية (%) - اختياري</label>
+                    <input type="number" id="interest-rate" placeholder="مثال: 5" step="0.1" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <!-- Months -->
+                <div>
+                    <label for="months" class="block text-sm font-semibold text-slate-700 mb-2">فترة التقسيط (بالأشهر)</label>
+                    <input type="number" id="months" placeholder="مثال: 12" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                <button onclick="calculateInstallment()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition duration-200 shadow-md">حساب القسط</button>
+                <button onclick="resetForm()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 px-6 rounded-xl transition duration-200">إعادة ضبط</button>
+            </div>
+
+            <!-- Results Box -->
+            <div id="result-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-6">
+                <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">نتيجة الحساب:</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                    <div class="bg-white p-4 rounded-lg border border-slate-200">
+                        <span class="block text-xs text-slate-500">مبلغ التمويل المتبقي</span>
+                        <span id="res-remaining" class="text-xl font-bold text-slate-900">0</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-slate-200">
+                        <span class="block text-xs text-slate-500">إجمالي الفوائد</span>
+                        <span id="res-interest" class="text-xl font-bold text-slate-900">0</span>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                        <span class="block text-xs text-blue-600 font-semibold">قيمة القسط الشهري</span>
+                        <span id="res-monthly" class="text-2xl font-bold text-blue-700">0</span>
+                    </div>
+                </div>
+                <button onclick="copyResult()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-lg transition duration-200 text-sm">نسخ النتيجة</button>
+            </div>
+        </div>
+
+        <!-- SEO Guide Section -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-8">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">دليل استخدام حساب القسط مع المقدم</h2>
+            <p class="text-slate-600 leading-relaxed mb-4">
+                تعتبر عملية حساب الأقساط خطوة أساسية لكل من يرغب في شراء سيارة، جهاز إلكتروني، أو عقار بنظام التقسيط في مصر والسعودية. من خلال دفع مقدم (دفعة أولى)، فإنك تقلل من قيمة التمويل المطلوب وبالتالي تقل قيمة الأقساط الشهرية وإجمالي الفوائد المترتبة عليها.
+            </p>
+            <h3 class="text-lg font-semibold text-slate-800. mt-4 mb-2">لماذا تستخدم هذه الأداة؟</h3>
+            <ul class="list-disc list-inside text-slate-600 space-y-2">
+                <li>توفير وقتك في حساب النسب والفوائد المعقدة.</li>
+                <li>مقارنة خطط الدفع المختلفة قبل اتخاذ قرار الشراء.</li>
+                <li>معرفة إجمالي المبلغ الذي ستقوم بدفعه بوضوح تام.</li>
+            </ul>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-8">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">الأسئلة الشائعة</h2>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="font-semibold text-slate-800 mb-1">كيف يتم حساب القسط الشهري مع المقدم؟</h3>
+                    <p class="text-slate-600 text-sm">يتم طرح قيمة المقدم من السعر الإجمالي للمنتج للحصول على مبلغ التمويل المتبقي، ثم إضافة نسبة الفائدة السنوية على المبلغ المتبقي وقسمته على عدد أشهر التقسيط.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-slate-800 mb-1">هل الأداة مناسبة للسوق المصري والسعودي؟</h3>
+                    <p class="text-slate-600 text-sm">نعم، الأداة مصممة لتناسب حسابات التقسيط البنكي أو التجاري في كل من مصر والسعودية بالعملات المحلية.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Ad Slot -->
+        <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+    <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">أدوات مجانية أخرى قد تهمك</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/pixel-to-rem-converter/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">أدوات المطورين</div><div class="font-bold text-slate-800 text-sm mb-1">متحول وحدات البكسل إلى ريم (PX to REM)</div><div class="text-xs text-slate-500">أداة سريعة ومجانية لمطوري الويب لتحويل قيم البكسل (PX) إلى وحدات REM النسبية والعكس بدقة وسهولة لتصميم متجاوب.</div></a><a href="/base64-image-encoder/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Developer Tools</div><div class="font-bold text-slate-800 text-sm mb-1">Base64 Image Encoder | Convert Images to Base64 Online</div><div class="text-xs text-slate-500">Free online client-side tool to convert PNG, JPG, and SVG images into Base64 strings. Instantly generate data URIs for HTML and CSS with copy and reset features.</div></a><a href="/calculate-surface-area-cylinder/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حسب مساحة أسطوانة</div><div class="text-xs text-slate-500">أداة مجانية لحساب المساحة الجانبية والكلية للإسطوانة بدقة وسرعة مع شرح القوانين الرياضية. مستهدفة للبحث في مصر والسعودية.</div></a><a href="/calculate-ac-power-btu-room/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حساب قدرة المكيف بالـ BTU حسب مساحة الغرفة - مصر والسعودية</div><div class="text-xs text-slate-500">أداة مجانية لحساب قدرة التكييف المناسبة لمساحة غرفتك بالحصان ووحدة التبريد BTU بدقة لمناخ مصر والسعودية. اعرف كام طن تكييف محتاج لغرفتك.</div></a></div></section>
+</main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500">
+        <p>© 2025 جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        function calculateInstallment() {
+            const totalPrice = parseFloat(document.getElementById('total-price').value) || 0;
+            const downPayment = parseFloat(document.getElementById('down-payment').value) || 0;
+            const interestRate = parseFloat(document.getElementById('interest-rate').value) || 0;
+            const months = parseInt(document.getElementById('months').value) || 0;
+
+            if (totalPrice <= 0 || months <= 0) {
+                alert('يرجى إدخال إجمالي السعر وعدد الأشهر بشكل صحيح.');
+                return;
+            }
+
+            if (downPayment >= totalPrice) {
+                alert('مقدم المبلغ لا يمكن أن يكون مساوياً أو أكبر من إجمالي السعر.');
+                return;
+            }
+
+            const remainingAmount = totalPrice - downPayment;
+            let totalInterest = 0;
+            let totalToPay = remainingAmount;
+
+            if (interestRate > 0) {
+                const years = months / 12;
+                totalInterest = remainingAmount * (interestRate / 100) * years;
+                totalToPay = remainingAmount + totalInterest;
+            }
+
+            const monthlyInstallment = totalToPay / months;
+
+            document.getElementById('res-remaining').innerText = remainingAmount.toLocaleString() + ' وحدة';
+            document.getElementById('res-interest').innerText = totalInterest.toLocaleString(undefined, {maximumFractionDigits: 2}) + ' وحدة';
+            document.getElementById('res-monthly').innerText = monthlyInstallment.toLocaleString(undefined, {maximumFractionDigits: 2}) + ' وحدة';
+
+            document.getElementById('result-box').classList.remove('hidden');
+        }
+
+        function resetForm() {
+            document.getElementById('total-price').value = '';
+            document.getElementById('down-payment').value = '';
+            document.getElementById('interest-rate').value = '';
+            document.getElementById('months').value = '';
+            document.getElementById('result-box').classList.add('hidden');
+        }
+
+        function copyResult() {
+            const monthly = document.getElementById('res-monthly').innerText;
+            const remaining = document.getElementById('res-remaining').innerText;
+            const textToCopy = `نتيجة حساب القسط:\n- مبلغ التمويل المتبقي: ${remaining}\n- القسط الشهري: ${monthly}`;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert('تم نسخ النتيجة بنجاح!');
+            });
+        }
+    </script>
+    <script src="/ads.js"></script>
+</body>
+</html>
