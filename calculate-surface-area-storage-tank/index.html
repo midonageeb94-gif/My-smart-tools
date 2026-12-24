@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب المساحة السطحية لخزان المياه والدازن - أدوات الهندسية</title>
+    <meta name="description" content="احسب المساحة السطحية لخزانات المياه بدقة لتحديد كمية العزل أو الدهان المطلوبة. أداة مجانية مصممة للمهندسين والمقاولين في مصر والسعودية.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "كيف يتم حساب المساحة السطحية للخزان الأسطواني؟",
+        "@type": "Question",
+        "name": "لماذا أحتاج لحساب مساحة سطح الخزان؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "تحتاج لحساب المساحة السطحية للخزان بشكل أساسي لتحديد كميات مواد العزل المائي والحراري أو الدهانات الإيبوكسية اللازمة لحمايته."
+        }
+      }]
+    }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <div class="max-w-4xl mx-auto px-4 w-full flex-grow">
+        <!-- Navigation -->
+        <nav class="py-4 flex justify-between items-center border-b border-slate-200 mb-6">
+            <a href="/" class="text-blue-600 font-bold hover:underline">الرئيسية (Home)</a>
+            <span class="text-xs text-slate-500 bg-slate-200 px-2 py-1 rounded">أداة هندسية</span>
+        </nav>
+
+        <!-- Ad Slot Top -->
+        <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+        <!-- Main Card -->
+        <main class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-3 text-center">حساب المساحة السطحية لخزان المياه</h1>
+            <p class="text-slate-600 text-center mb-8 max-w-xl mx-auto">أدخل أبعاد الخزان لمعرفة المساحة الإجمالية السطحية بدقة لحساب مواد العزل والدهان.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-slate-700">شكل الخزان:</label>
+                    <select id="tankShape" class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option value="cylinder">أسطواني (عمودي)</option>
+                        <option value="rectangular">مستطيل / مربع</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-slate-700">نوع الحساب:</label>
+                    <select id="calcType" class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option value="all">المساحة الكاملة (جوانب + قاعدة + سقف)</option>
+                        <option value="sides_bottom">الجوانب والقاعدة فقط (بدون سقف)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Inputs for Cylinder -->
+            <div id="cylinderInputs" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-slate-700">القطر (بالأمتار):</label>
+                    <input type="number" id="cylDiameter" step="0.01" placeholder="مثال: 2" class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-slate-700">الارتفاع (بالأمتار):</label>
+                    <input type="number" id="cylHeight" step="0.01" placeholder="مثال: 3" class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+            </div>
+
+            <!-- Inputs for Rectangular -->
+            <div id="rectInputs" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 hidden">
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-slate-700">الطول (متر):</label>
+                    <input type="number" id="rectLength" step="0.01" placeholder="مثال: 4" class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-slate-700">العرض (متر):</label>
+                    <input type="number" id="rectWidth" step="0.01" placeholder="مثال: 3" class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-slate-700">الارتفاع (متر):</label>
+                    <input type="number" id="rectHeight" step="0.01" placeholder="مثال: 2.5" class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+            </div>
+
+            <div class="flex gap-4 mb-8">
+                <button onclick="calculateSurfaceArea()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold p-3 rounded-xl transition duration-200">احسب المساحة</button>
+                <button onclick="resetForm()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-6 py-3 rounded-xl transition duration-200">إعادة ضبط</button>
+            </div>
+
+            <!-- Result Box -->
+            <div id="resultBox" class="hidden bg-blue-50 border border-blue-200 rounded-xl p-6 text-center">
+                <h3 class="text-lg font-semibold text-blue-900 mb-2">المساحة السطحية الإجمالية:</h3>
+                <div id="resultText" class="text-3xl font-bold text-blue-600 mb-4">0 متر مربع</div>
+                <button onclick="copyResult()" class="bg-white border border-blue-300 hover:bg-blue-100 text-blue-700 px-4 py-2 rounded-lg text-sm font-semibold transition">نسخ النتيجة</button>
+            </div>
+        <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">أدوات مجانية أخرى قد تهمك</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/calculate-trip-fuel-cost-egypt-saudi/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">حاسبات السيارات</div><div class="font-bold text-slate-800 text-sm mb-1">حاسبة تكلفة بنزين الرحلة والسفر في مصر والسعودية</div><div class="text-xs text-slate-500">احسب كمية الوقود المسهلكة وتكلفة البنزين لرحلتك بالسيارة في مصر والسعودية بدقة. أداة مجانية لحساب مصاريف الوقود وتقسيم التكلفة على المسافرين.</div></a><a href="/calculate-aspect-ratio-padding-percentage/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Web Development</div><div class="font-bold text-slate-800 text-sm mb-1">CSS Aspect Ratio Padding Percentage Calculator</div><div class="text-xs text-slate-500">Easily calculate the CSS padding-bottom percentage for maintaining responsive aspect ratios in legacy web layouts. Free, instant, and client-side tool.</div></a><a href="/base64-image-encoder/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Developer Tools</div><div class="font-bold text-slate-800 text-sm mb-1">Base64 Image Encoder | Convert Images to Base64 Online</div><div class="text-xs text-slate-500">Free online client-side tool to convert PNG, JPG, and SVG images into Base64 strings. Instantly generate data URIs for HTML and CSS with copy and reset features.</div></a><a href="/calculate-overtime-pay-egypt-saudi/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">إدارة وأعمال</div><div class="font-bold text-slate-800 text-sm mb-1">حاسبة العمل الإضافي (الأوفر تايم) - مصر والسعودية</div><div class="text-xs text-slate-500">أداة مجانية لحساب أجر ساعات العمل الإضافية (الأوفر تايم) بدقة وفقاً لنظام العمل السعودي وقانون العمل المصري، مع إمكانية طباعة ونسخ التقرير.</div></a></div></section>
+</main>
+
+        <!-- SEO Guide Section -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-8">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">دليل حساب مساحة خزانات المياه لغرض العزل</h2>
+            <p class="text-slate-600 leading-relaxed mb-4">
+                عند تنفيذ أعمال عزل خزانات المياه الخرسانية أو البلاستيكية في الأسواق العربية مثل مصر والسعودية، يعتبر حساب المساحة السطحية خطوة حاسمة لشراء الكميات الصحيحة من مواد العزل الإيبوكسي أو البولي يوريثان دون إهدار مالي.
+            </p>
+            <h3 class="text-lg font-semibold text-slate-800 mb-2">الأسئلة الشائعة (FAQ)</h3>
+            <div class="space-y-4 text-slate-600">
+                <div>
+                    <h4 class="font-semibold text-slate-700">لماذا أحتاج لحساب مساحة سطح الخزان؟</h4>
+                    <p>لتحديد كميات مواد العزل المائي والحراري والدهانات الواقية المطلوبة للجدران والقاع والسقف.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-slate-700">هل الأداة دقيقة للخزانات الأرضية والعلوية؟</h4>
+                    <p>نعم، الأداة تدعم الشكلين الأساسيين (الأسطواني والمستطيل) وهما النمطين الأكثر انتشاراً في المنشآت السكنية والتجارية.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ad Slot Bottom -->
+        <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+    </div>
+
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500">
+        <p>© 2025 جميع الحقوق محفوظة - أدوات الحساب الهندسي</p>
+    </footer>
+
+    <script>
+        const tankShape = document.getElementById('tankShape');
+        const calcType = document.getElementById('calcType');
+        const cylinderInputs = document.getElementById('cylinderInputs');
+        const rectInputs = document.getElementById('rectInputs');
+
+        tankShape.addEventListener('change', (e) => {
+            if(e.target.value === 'cylinder') {
+                cylinderInputs.classList.remove('hidden');
+                rectInputs.classList.add('hidden');
+            } else {
+                cylinderInputs.classList.add('hidden');
+                rectInputs.classList.remove('hidden');
+            }
+        });
+
+        function calculateSurfaceArea() {
+            let area = 0;
+            const shape = tankShape.value;
+            const type = calcType.value;
+
+            if(shape === 'cylinder') {
+                const d = parseFloat(document.getElementById('cylDiameter').value);
+                const h = parseFloat(document.getElementById('cylHeight').value);
+                if(isNaN(d) || isNaN(h) || d <= 0 || h <= 0) {
+                    alert('الرجاء إدخال أبعاد صحيحة أكبر من الصفر');
+                    return;
+                }
+                const r = d / 2;
+                const sideArea = 2 * Math.PI * r * h;
+                const baseArea = Math.PI * r * r;
+
+                if(type === 'all') {
+                    area = sideArea + (2 * baseArea);
+                } else {
+                    area = sideArea + baseArea;
+                }
+            } else {
+                const l = parseFloat(document.getElementById('rectLength').value);
+                const w = parseFloat(document.getElementById('rectWidth').value);
+                const h = parseFloat(document.getElementById('rectHeight').value);
+                if(isNaN(l) || isNaN(w) || isNaN(h) || l <= 0 || w <= 0 || h <= 0) {
+                    alert('الرجاء إدخال أبعاد صحيحة أكبر من الصفر');
+                    return;
+                }
+                const sidesArea = 2 * h * (l + w);
+                const baseArea = l * w;
+
+                if(type === 'all') {
+                    area = sidesArea + (2 * baseArea);
+                } else {
+                    area = sidesArea + baseArea;
+                }
+            }
+
+            document.getElementById('resultText').innerText = area.toFixed(2) + ' متر مربع';
+            document.getElementById('resultBox').classList.remove('hidden');
+        }
+
+        function resetForm() {
+            document.querySelectorAll('input').forEach(input => input.value = '');
+            document.getElementById('resultBox').classList.add('hidden');
+        }
+
+        function copyResult() {
+            const text = document.getElementById('resultText').innerText;
+            navigator.clipboard.writeText(text);
+            alert('تم نسخ النتيجة بنجاح!');
+        }
+    </script>
+    <script src="/ads.js"></script>
+</body>
+</html>
