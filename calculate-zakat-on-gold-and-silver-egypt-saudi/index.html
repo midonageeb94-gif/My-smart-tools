@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب زكاة الذهب والفضة في مصر والسعودية - الأداة الدقيقة</title>
+    <meta name="description" content="احسب قيمة زكاة الذهب والفضة بدقة بناءً على النصاب والأسعار الحالية في مصر والسعودية. أداة مجانية وسريعة متوافقة مع الشريعة الإسلامية.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{
+            "@type": "Question",
+            "name": "ما هو نصاب الذهب الواجب فيه الزكاة؟",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "نصاب الذهب هو 85 جراماً من الذهب الخالص عيار 24، فإذا بلغ الذهب هذا الوزن وحال عليه الحول وجبت فيه الزكاة بنسبة 2.5%."
+            }
+        }, {
+            "@type": "Question",
+            "name": "ما هو نصاب الفضة الواجب فيه الزكاة؟",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "نصاب الفضة هو 595 جراماً من الفضة الخالصة، فإذا بلغت الفضة هذا الوزن وحال عليها الحول وجبت فيها الزكاة بنسبة 2.5%."
+            }
+        }]
+    }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
+    <header class="bg-white border-b border-slate-200 py-4 px-6">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <a href="/" class="text-emerald-600 font-bold hover:underline">الرئيسية</a>
+            <h1 class="text-xl font-bold text-slate-700">حساب زكاة الذهب والفضة</h1>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+        <!-- Top Ad Slot -->
+        <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+        <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+            <p class="text-slate-600 mb-6 text-center">
+                قم بإدخال وزن الذهب أو الفضة لديك وسعر الجرام الحالي لمعرفة ما إذا بلغ النصاب وحساب قيمة الزكاة الواجب إخراجها.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Gold Section -->
+                <div class="bg-amber-50/50 p-5 rounded-xl border border-amber-200">
+                    <h2 class="text-lg font-bold text-amber-800 mb-4">حساب زكاة الذهب</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">وزن الذهب (بالجرام)</label>
+                            <input type="number" id="goldWeight" placeholder="مثال: 100" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">سعر جرام الذهب (اختر العيار أو أدخل السعر)</label>
+                            <select id="goldCarat" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none mb-2">
+                                <option value="24">عيار 24</option>
+                                <option value="21" selected>عيار 21</option>
+                                <option value="18">عيار 18</option>
+                            </select>
+                            <input type="number" id="goldPrice" placeholder="سعر الجرام بالعملة المحلية" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        </div>
+                        <button onclick="calculateGoldZakat()" class="w-full bg-amber-600 text-white font-bold py-2.5 rounded-lg hover:bg-amber-700 transition">
+                            احساب زكاة الذهب
+                        </button>
+                        <div id="goldResult" class="mt-4 p-3 bg-white rounded-lg border border-amber-200 text-sm hidden">
+                            <!-- Gold Result Output -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Silver Section -->
+                <div class="bg-slate-100 p-5 rounded-xl border border-slate-200">
+                    <h2 class="text-lg font-bold text-slate-800 mb-4">حساب زكاة الفضة</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">وزن الفضة (بالجرام)</label>
+                            <input type="number" id="silverWeight" placeholder="مثال: 600" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">سعر جرام الفضة</label>
+                            <input type="number" id="silverPrice" placeholder="سعر الجرام بالعملة المحلية" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-500 focus:outline-none">
+                        </div>
+                        <button onclick="calculateSilverZakat()" class="w-full bg-slate-700 text-white font-bold py-2.5 rounded-lg hover:bg-slate-800 transition">
+                            احساب زكاة الفضة
+                        </button>
+                        <div id="silverResult" class="mt-4 p-3 bg-white rounded-lg border border-slate-200 text-sm hidden">
+                            <!-- Silver Result Output -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reset & Copy Actions -->
+            <div class="flex gap-4 mt-6">
+                <button onclick="resetAll()" class="flex-1 bg-slate-200 text-slate-700 font-bold py-2 rounded-lg hover:bg-slate-300 transition">إعادة ضبط</button>
+                <button onclick="copyResults()" class="flex-1 bg-emerald-600 text-white font-bold py-2 rounded-lg hover:bg-emerald-700 transition">نسخ النتائج</button>
+            </div>
+        </div>
+
+        <!-- SEO Guide Section -->
+        <section class="mt-12 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+            <h2 class="text-xl font-bold text-slate-800 mb-4">دليل زكاة الذهب والفضة</h2>
+            <p class="text-slate-600 leading-relaxed mb-4">
+                تعتبر زكاة الذهب والفضة من الفرائض المالية المؤكدة في الإسلام متى بلغ المال النصاب وحال عليه الحول الهجري. نصاب الذهب الشرعي هو ما يعادل 85 جراماً من الذهب الخالص (عيار 24)، بينما نصاب الفضة هو 595 جراماً. ويخرج المسلم نسبة 2.5% (ربع العشر) من إجمالي القيمة عند استيفاء الشروط.
+            </p>
+            <h3 class="text-lg font-bold text-slate-800 mb-2">الأسئلة الشائعة (FAQ)</h3>
+            <div class="space-y-3">
+                <div>
+                    <h4 class="font-semibold text-slate-700">- هل تجب الزكاة في حلي النساء المعد للزينة الشخصية؟</h4>
+                    <p class="text-slate-600 text-sm">جمهور الفقهاء يذهبون إلى عدم وجوب الزكاة في الحلي المعد للusel والاستعمال المعتاد، بينما تجب الزكاة إذا كان للاكتنزاز أو التجارة.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Ad Slot -->
+        <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+    <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">أدوات مجانية أخرى قد تهمك</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/calculate-hijri-to-gregorian-age/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حاسبة العمر بالهجري والميلادي - احسب عمرك بدقة</div><div class="text-xs text-slate-500">أداة مجانية لحساب العمر بدقة بالتقويمين الهجري والميلادي. اكتشف عمرك بالأيام والشهور والسنوات بسهولة وسرعة.</div></a><a href="/calculate-text-to-speech-duration/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Content Tools</div><div class="font-bold text-slate-800 text-sm mb-1">Text to Speech Duration Calculator</div><div class="text-xs text-slate-500">Calculate how long your text will take to be read aloud based on average speaking speeds. Perfect for podcasters, video creators, and accessibility planning.</div></a><a href="/calculate-tile-adhesive-quantity/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حساب كمية غراء السيراميك والبورسلين - حاسبة لاصق السيراميك والدبش</div><div class="text-xs text-slate-500">أداة مجانية دقيقة لحساب كمية غراء السيراميك والبورسلين (لا صق السيراميك) اللازمة للمتر المربع حسب مساحة الأرضية أو الجدران وحجم البلاط في مصر والسعودية.</div></a><a href="/calculate-overtime-pay-egypt-saudi/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">إدارة وأعمال</div><div class="font-bold text-slate-800 text-sm mb-1">حاسبة العمل الإضافي (الأوفر تايم) - مصر والسعودية</div><div class="text-xs text-slate-500">أداة مجانية لحساب أجر ساعات العمل الإضافية (الأوفر تايم) بدقة وفقاً لنظام العمل السعودي وقانون العمل المصري، مع إمكانية طباعة ونسخ التقرير.</div></a></div></section>
+</main>
+
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-sm text-slate-500">
+        <p>© 2024 جميع الحقوق محفوظة - أداة حساب زكاة الذهب والفضة</p>
+    </footer>
+
+    <script>
+        function calculateGoldZakat() {
+            const weight = parseFloat(document.getElementById('goldWeight').value) || 0;
+            const price = parseFloat(document.getElementById('goldPrice').value) || 0;
+            const carat = parseInt(document.getElementById('goldCarat').value);
+            
+            // Adjust weight to 24k equivalent for threshold check
+            let weight24 = weight;
+            if (carat === 21) weight24 = weight * (21/24);
+            if (carat === 18) weight24 = weight * (18/24);
+
+            const nisab = 85;
+            const resultDiv = document.getElementById('goldResult');
+            resultDiv.classList.remove('hidden');
+
+            if (weight24 >= nisab) {
+                const totalValue = weight * price;
+                const zakatAmount = totalValue * 0.025;
+                resultDiv.innerHTML = `<span class="text-emerald-600 font-bold">بلغ النصاب (85 جرام عيار 24).</span><br>إجمالي القيمة: ${totalValue.toFixed(2)}<br>مقدار الزكاة الواجبة (2.5%): <strong class="text-emerald-700">${zakatAmount.toFixed(2)}</strong>`;
+            } else {
+                resultDiv.innerHTML = `<span class="text-amber-700 font-bold">لم يبلغ النصاب</span> (النصاب 85 جرام عيار 24). ما لديك يعادل ${weight24.toFixed(2)} جرام عيار 24. لا تجب فيه الزكاة.`;
+            }
+        }
+
+        function calculateSilverZakat() {
+            const weight = parseFloat(document.getElementById('silverWeight').value) || 0;
+            const price = parseFloat(document.getElementById('silverPrice').value) || 0;
+            const nisab = 595;
+            const resultDiv = document.getElementById('silverResult');
+            resultDiv.classList.remove('hidden');
+
+            if (weight >= nisab) {
+                const totalValue = weight * price;
+                const zakatAmount = totalValue * 0.025;
+                resultDiv.innerHTML = `<span class="text-emerald-600 font-bold">بلغ النصاب (595 جرام).</span><br>إجمالي القيمة: ${totalValue.toFixed(2)}<br>مقدار الزكاة الواجبة (2.5%): <strong class="text-emerald-700">${zakatAmount.toFixed(2)}</strong>`;
+            } else {
+                resultDiv.innerHTML = `<span class="text-slate-700 font-bold">لم يبلغ النصاب</span> (النصاب 595 جرام). لا تجب فيه الزكاة.`;
+            }
+        }
+
+        function resetAll() {
+            document.getElementById('goldWeight').value = '';
+            document.getElementById('goldPrice').value = '';
+            document.getElementById('silverWeight').value = '';
+            document.getElementById('silverPrice').value = '';
+            document.getElementById('goldResult').classList.add('hidden');
+            document.getElementById('silverResult').classList.add('hidden');
+        }
+
+        function copyResults() {
+            const goldText = document.getElementById('goldResult').innerText;
+            const silverText = document.getElementById('silverResult').innerText;
+            const combined = `نتائج حساب زكاة الذهب والفضة:\nالذهب: ${goldText}\nالفضة: ${silverText}`;
+            navigator.clipboard.writeText(combined).then(() => {
+                alert('تم نسخ النتائج بنجاح!');
+            });
+        }
+    </script>
+    <script src="/ads.js"></script>
+</body>
+</html>
