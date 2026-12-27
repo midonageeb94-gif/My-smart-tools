@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب مساحة سطح القبة - أداة هندسية مجانية</title>
+    <meta name="description" content="احسب مساحة سطح القبة الهندسية بدقة عالية. أداة مجانية لمهندسي البناء والمقاولين في مصر والسعودية لحساب مساحة القباب النصف كروية والبيضاوية.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "كيف يتم حساب مساحة سطح القبة؟",
+          "-translate": "false",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تُحسب مساحة السطح الخارجي للقبة النصف كروية باستخدام المعادلة الشهيرة: 2 × π × نصف القطر المربع (2πr²)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل تشمل الأداة حساب مساحة القاعدة؟",
+          "-translate": "false",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "الأداة مصممة لحساب مساحة السطح المنحني (السطح الخارجي للقبة فقط) والذي يهم أعمال الطلاء والعزل والتشطيب الخارجي."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Navigation -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="/" class="text-blue-600 font-bold hover:underline">الرئيسية (Home)</a>
+            <span class="text-sm text-slate-500">أدوات الهندسة والبناء</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+        
+        <!-- Top Ad Slot -->
+        <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2 text-center">حساب مساحة سطح القبة</h1>
+            <p class="text-slate-600 text-center mb-8">أدخل أبعاد القبة الهندسية (نصف القطر) للحصول على المساحة السطحية المطلوبة لأعمال العزل والدهان.</p>
+
+            <!-- Calculator Form -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label for="domeType" class="block text-sm font-semibold text-slate-700 mb-2">نوع القبة:</label>
+                    <select id="domeType" class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <option value="hemisphere">قبة نصف كروية (Hemisphere)</option>
+                        <option value="spherical_cap">قبة قطاعية (أقل من نصف كرة)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="radius" class="block text-sm font-semibold text-slate-700 mb-2">نصف القطر (متر):</label>
+                    <input type="number" id="radius" step="0.01" placeholder="مثال: 5" class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Additional input for spherical cap if needed -->
+            <div id="heightContainer" class="mb-6 hidden">
+                <label for="height" class="block text-sm font-semibold text-slate-700 mb-2">ارتفاع القبة (متر):</label>
+                <input type="number" id="height" step="0.01" placeholder="مثال: 3" class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                <button onclick="calculateSurfaceArea()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold p-3 rounded-xl transition duration-200">احسب المساحة</button>
+                <button onclick="resetForm()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold p-3 rounded-xl transition duration-200">إعادة ضبط</button>
+            </div>
+
+            <!-- Result Box -->
+            <div id="resultContainer" class="hidden bg-blue-50 border border-blue-200 rounded-xl p-6 text-center">
+                <h3 class="text-lg font-semibold text-blue-900 mb-2">مساحة السطح المحسوبة:</h3>
+                <div id="resultText" class="text-3xl font-bold text-blue-700 mb-4">0 متر مربع</div>
+                <button onclick="copyResult()" class="bg-white border border-blue-300 text-blue-600 hover:bg-blue-50 px-4 py-2 rounded-lg text-sm font-semibold transition">نسخ النتيجة</button>
+            </div>
+        </div>
+
+        <!-- SEO Guide Section -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-8">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">دليل حساب مساحة القباب في مشاريع البناء</h2>
+            <p class="text-slate-600 leading-relaxed mb-4">
+                تُعد القباب من العناصر المعمارية الهامة في المساجد والقصور والمباني ذات الطابع التراثي في مصر والسعودية. عند التخطيط لأعمال العزل المائي أو الحراري أو الدهانات الخارجية، يصبح حساب المساحة السطحية بدقة أمراً بالغ الأهمية لتجنب هدر المواد أو نقصها.
+            </p>
+            <h3 class="text-lg font-semibold text-slate-800 mb-2">القانون المستخدم:</h3>
+            <p class="text-slate-600 leading-relaxed">
+                بالنسبة للقبة النصف كروية المنتظمة، المعادلة هي المساحة = $2 \times \pi \times r^2$ حيث $r$ هو نصف قطر القاعدة.
+            </p>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-8">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">الأسئلة الشائعة</h2>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="font-semibold text-slate-800">كيف يتم حساب مساحة سطح القبة؟</h3>
+                    <p class="text-slate-600 text-sm mt-1">تُحسب مساحة السطح الخارجي للقبة النصف كروية باستخدام المعادلة الشهيرة: 2 × π × نصف القطر المربع.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-slate-800">هل تشمل الأداة حساب مساحة القاعدة؟</h3>
+                    <p class="text-slate-600 text-sm mt-1">الأداة مصممة لحساب مساحة السطح المنحني فقط، وهو المطلوب في العادة لمقايسات الدهان والعزل.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Ad Slot -->
+        <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+    <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">أدوات مجانية أخرى قد تهمك</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/aspect-ratio-calculator-for-video/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Design Tools</div><div class="font-bold text-slate-800 text-sm mb-1">Aspect Ratio Calculator for Video & Image Dimensions</div><div class="text-xs text-slate-500">Calculate missing video or image widths, heights, and maintain correct aspect ratios (16:9, 4:3, 21:9) instantly with this free client-side tool.</div></a><a href="/calculate-css-box-shadow-generator/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Web Development</div><div class="font-bold text-slate-800 text-sm mb-1">CSS Box Shadow Generator - Free Visual Shadow Tool</div><div class="text-xs text-slate-500">Generate custom CSS box-shadow effects visually with real-time preview, multiple layers, and instant code copy. Free client-side developer tool.</div></a><a href="/calculate-shipping-cost-between-cities-egypt/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حساب تكلفة الشحن بين المحافظات مصر - أداة تقدير أسعار الشحن</div><div class="text-xs text-slate-500">أداة مجانية لحساب وتقدير تكلفة شحن البضائع والطرود بين محافظات مصر المختلفة (القاهرة، الإسكندرية، الصعيد، وغيرها) بناءً على الوزن والمسافة.</div></a><a href="/calculate-end-of-service-indemnity-ksa/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حسب نهاية الخدمة بالسعودية - حساب مكافأة نهاية الخدمة نظام العمل السعودي</div><div class="text-xs text-slate-500">أداة مجانية دقيقة لحساب مكافأة نهاية الخدمة في السعودية حسب نظام العمل السعودي الجديد للقطاعين الخاص والعام. احسب مستحقاتك بدقة فوراً.</div></a></div></section>
+</main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500">
+        <p>© 2025 جميع الحقوق محفوظة - أداة حساب مساحة القبة</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const domeTypeSelect = document.getElementById('domeType');
+        const heightContainer = document.getElementById('heightContainer');
+
+        domeTypeSelect.addEventListener('change', (e) => {
+            if (e.target.value === 'spherical_cap') {
+                heightContainer.classList.remove('hidden');
+            } else {
+                heightContainer.classList.add('hidden');
+            }
+        });
+
+        function calculateSurfaceArea() {
+            const radius = parseFloat(document.getElementById('radius').value);
+            const type = domeTypeSelect.value;
+            const resultContainer = document.getElementById('resultContainer');
+            const resultText = document.getElementById('resultText');
+
+            if (isNaN(radius) || radius <= 0) {
+                alert('الرجاء إدخال نصف قطر صحيح أكبر من الصفر.');
+                return;
+            }
+
+            let area = 0;
+            if (type === 'hemisphere') {
+                area = 2 * Math.PI * Math.pow(radius, 2);
+            } else {
+                const height = parseFloat(document.getElementById('height').value);
+                if (isNaN(height) || height <= 0) {
+                    alert('الرجاء إدخال ارتفاع صحيح للقبة.');
+                    return;
+                }
+                area = 2 * Math.PI * radius * height;
+            }
+
+            resultText.innerText = area.toFixed(2) + ' متر مربع';
+            resultContainer.classList.remove('hidden');
+        }
+
+        function resetForm() {
+            document.getElementById('radius').value = '';
+            document.getElementById('height').value = '';
+            document.getElementById('domeType').value = 'hemisphere';
+            heightContainer.classList.add('hidden');
+            document.getElementById('resultContainer').classList.add('hidden');
+        }
+
+        function copyResult() {
+            const resultText = document.getElementById('resultText').innerText;
+            navigator.clipboard.writeText(resultText).then(() => {
+                alert('تم نسخ النتيجة بنجاح!');
+            });
+        }
+    </script>
+    <script src="/ads.js"></script>
+</body>
+</html>
