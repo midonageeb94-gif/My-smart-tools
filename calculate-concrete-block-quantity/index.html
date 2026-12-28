@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب عدد الطوب للبناء - حاسبة كميات الطوب الأسمنتي والحراري</title>
+    <meta name="description" content="احسب عدد الطوب الأسمنتي والأحمر اللازم للبناء بدقة عالية لمشروعك في مصر والسعودية. أداة مجانية لحساب كميات الطوب والمونة.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "كيف يتم حساب عدد الطوب للمتر المربع؟",
+          "-acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يختلف عدد الطوب حسب مقاس الطوب المستخدم. مثلاً، طوب البلوك الأسمنتي مقاس 20×20×40 سم يحتاج عادة حوالي 12.5 إلى 13 طوبة للمتر المربع الواحد شاملة الفواصل (المونة)."
+          }
+        },
+        {
+          "@type": خصائص إضافية...
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="font-cairo bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Main Wrapper -->
+    <div class="max-w-4xl mx-auto px-4 w-full flex-grow">
+        
+        <!-- Header Navigation -->
+        <header class="py-6 flex justify-between items-center border-b border-slate-200">
+            <a href="/" class="text-indigo-600 font-bold hover:underline flex items-center gap-2">
+                <span>&larr;</span> الرئيسية (Home)
+            </a>
+            <span class="text-xs bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full font-semibold">أدوات البناء</span>
+        </header>
+
+        <!-- Top Ad Slot -->
+        <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+        <!-- Hero Section -->
+        <section class="text-center my-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">حاسبة عدد الطوب للبناء والمقاولات</h1>
+            <p class="text-slate-600 max-w-xl mx-auto">احسب الكميات بدقة لمشروع البناء الخاص بك في مصر والسعودية، مع حساب الطوب الأسمنتي والأحمر والمونة اللازمة.</p>
+        </section>
+
+        <!-- Calculator Tool Card -->
+        <main class="bg-white shadow-xl rounded-2xl p-6 md:p-8 border border-slate-100">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Input Fields -->
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">نوع الطوب:</label>
+                        <select id="brickType" class="w-full rounded-xl border border-slate-300 p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <option value="cement_20">طوب أسمنتي مجوف (20×20×40 سم)</option>
+                            <option value="cement_15">طوب أسمنتي مجوف (15×20×40 سم)</option>
+                            <option value="red_standard">طوب طفلي / أحمر مصري (24×11.5×6 سم)</option>
+                            <option value="saudi_block">بلوك سعودي قياسي (20×20×40 سم)</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">ارتفاع الجدار (متر):</label>
+                            <input type="number" id="wallHeight" value="3" step="0.1" min="0.5" class="w-full rounded-xl border border-slate-300 p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">طول الجدار (متر):</label>
+                            <input type="number" id="wallLength" value="5" step="0.1" min="0.5" class="w-full rounded-xl border border-slate-300 p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">مساحة الفتحات (أبواب/شبابيك):</label>
+                            <input type="number" id="openingsArea" value="0" step="0.1" min="0" class="w-full rounded-xl border border-slate-300 p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">نسبة الهالك الاحتياطي (%):</label>
+                            <input type="number" id="wastePercentage" value="5" min="0" max="20" class="w-full rounded-xl border border-slate-300 p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 pt-2">
+                        <button onclick="calculateBricks()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition duration-200 shadow-lg shadow-indigo-100">احسب الكميات</button>
+                        <button onclick="resetForm()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold py-3 px-6 rounded-xl transition duration-200">إعادة تصفير</button>
+                    </div>
+                </div>
+
+                <!-- Results Display -->
+                <div class="bg-slate-50 rounded-xl p-6 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800 mb-4 border-b border-slate-200 pb-2">نتائج الحساب:</h2>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-600">المساحة الصافية للجدار:</span>
+                                <span id="resNetArea" class="font-bold text-slate-900">0 م²</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-600">عدد الطوب الصافي:</span>
+                                <span id="resNetBricks" class="font-bold text-slate-900">0 طوبة</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-600">نسبة الهالك المضافة:</span>
+                                <span id="resWaste" class="font-bold text-slate-900">0 طوبة</span>
+                            </div>
+                            <div class="flex justify-between text-base border-t border-slate-200 pt-2">
+                                <span class="font-bold text-indigo-600">الإجمالي الكلي للطوب:</span>
+                                <span id="resTotalBricks" class="font-bold text-indigo-600 text-lg">0 طوبة</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-600">كمية مونة البناء التقريبية:</span>
+                                <span id="resMortar" class="font-bold text-slate-900">0 م³</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="copyResults()" class="mt-6 w-full border border-indigo-600 text-indigo-600 hover:bg-indigo-50 font-semibold py-2 px-4 rounded-xl transition duration-150 text-sm">نسخ النتائج</button>
+                </div>
+
+            </div>
+        <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">أدوات مجانية أخرى قد تهمك</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/calculate-surface-area-dome/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حساب مساحة سطح القبة - أداة هندسية مجانية</div><div class="text-xs text-slate-500">أداة ويب مجانية لحساب المساحة السطحية للقبة النصف كروية أو البيضاوية بدقة، موجهة للمهندسين والمقاولين في مصر والسعودية.</div></a><a href="/calculate-surface-area-cylinder/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حسب مساحة أسطوانة</div><div class="text-xs text-slate-500">أداة مجانية لحساب المساحة الجانبية والكلية للإسطوانة بدقة وسرعة مع شرح القوانين الرياضية. مستهدفة للبحث في مصر والسعودية.</div></a><a href="/calculate-css-box-shadow-generator/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Web Development</div><div class="font-bold text-slate-800 text-sm mb-1">CSS Box Shadow Generator - Free Visual Shadow Tool</div><div class="text-xs text-slate-500">Generate custom CSS box-shadow effects visually with real-time preview, multiple layers, and instant code copy. Free client-side developer tool.</div></a><a href="/arabic-word-counter-and-reading-time/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">أدوات النصوص</div><div class="font-bold text-slate-800 text-sm mb-1">حاسبة الكلمات ووقت القراءة العربي</div><div class="text-xs text-slate-500">أداة دقيقة لحساب عدد الكلمات، الحروف، السطور، وتقدير وقت القراءة للنصوص العربية والانجليزية مباشرة في متصفحك.</div></a></div></section>
+</main>
+
+        <!-- SEO Guide Section -->
+        <section class="mt-12 bg-white rounded-2xl p-6 md:p-8 border border-slate-100">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">دليل حساب كميات البناء في مصر والسعودية</h2>
+            <p class="text-slate-600 mb-4 leading-relaxed">
+                يعتبر حساب كميات الطوب خطوة أساسية لأي مقاول أو مهندس أو شخص يقوم ببناء منزل العمر. تساعدك هذه الحاسبة على تجنب شراء كميات زائدة أو ناقصة من الطوب الأسمنتي أو الأحمر، مع أخذ الفتحات وهالك النقل في الاعتبار.
+            </p>
+            <h3 class="text-lg font-bold text-slate-800 mb-2">نصائح لتقدير مواد البناء بدقة:</h3>
+            <ul class="list-disc list-inside space-y-2 text-slate-600">
+                <li>احرص دائماً على إضافة نسبة هالك تتراوح بين 3% إلى 5% لتفادي كسر الطوب أثناء النقل والتركيب.</li>
+                <li>تأكد من خصم مساحات الأبواب والشبابيك بدقة حتى لا تفاجأ بزيادة تكلفة المواد.</li>
+                <li>تختلف مقاسات الطوب بين السوق المصري والسعودي، لذا اختر النوع المناسب لبلدك من القائمة بدقة.</li>
+            </ul>
+        </section>
+
+        <!-- Bottom Ad Slot -->
+        <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500">
+        <p>© جميع الحقوق محفوظة - حاسبة الطوب ومواد البناء</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        function calculateBricks() {
+            const type = document.getElementById('brickType').value;
+            const height = parseFloat(document.getElementById('wallHeight').value) || 0;
+            const length = parseFloat(document.getElementById('wallLength').value) || 0;
+            const openings = parseFloat(document.getElementById('openingsArea').value) || 0;
+            const wastePct = parseFloat(document.getElementById('wastePercentage').value) || 0;
+
+            let grossArea = height * length;
+            let netArea = Math.max(0, grossArea - openings);
+
+            let bricksPerSqM = 12.5; // Default
+            let mortarPerSqM = 0.025; // m3 per sqm approx
+
+            if (type === 'cement_20') {
+                bricksPerSqM = 12.5;
+                mortarPerSqM = 0.03;
+            } else if (type === 'cement_15') {
+                bricksPerSqM = 12.5;
+                mortarPerSqM = 0.022;
+            } else if (type === 'red_standard') {
+                bricksPerSqM = 55; // Red bricks standard egyptian format
+                mortarPerSqM = 0.04;
+            } else if (type === 'saudi_block') {
+                bricksPerSqM = 12.5;
+                mortarPerSqM = 0.03;
+            }
+
+            let netBricks = Math.ceil(netArea * bricksPerSqM);
+            let wasteCount = Math.ceil(netBricks * (wastePct / 100));
+            let totalBricks = netBricks + wasteCount;
+            let totalMortar = (netArea * mortarPerSqM).toFixed(2);
+
+            document.getElementById('resNetArea').innerText = netArea.toFixed(2) + ' م²';
+            document.getElementById('resNetBricks').innerText = netBricks + ' طوبة';
+            document.getElementById('resWaste').innerText = wasteCount + ' طوبة';
+            document.getElementById('resTotalBricks').innerText = totalBricks + ' طوبة';
+            document.getElementById('resMortar').innerText = totalMortar + ' م³';
+        }
+
+        function resetForm() {
+            document.getElementById('wallHeight').value = '3';
+            document.getElementById('wallLength').value = '5';
+            document.getElementById('openingsArea').value = '0';
+            document.getElementById('wastePercentage').value = '5';
+            calculateBricks();
+        }
+
+        function copyResults() {
+            const total = document.getElementById('resTotalBricks').innerText;
+            const net = document.getElementById('resNetArea').innerText;
+            const mortar = document.getElementById('resMortar').innerText;
+            const text = `نتيجة حساب الطوب:\n- مساحة الجدار: ${net}\n- إجمالي الطوب المطلوب: ${total}\n- كمية المونة: ${mortar}`;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                alert('تم نسخ النتائج بنجاح!');
+            });
+        }
+
+        // Calculate on load
+        window.onload = calculateBricks;
+    </script>
+    <script src="/ads.js"></script>
+</body>
+</html>
