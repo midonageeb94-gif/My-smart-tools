@@ -1,0 +1,248 @@
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online Reading Speed Test &amp; WPM Calculator</title>
+    <meta name="description" content="Measure your reading speed in words per minute (WPM) instantly. Test your reading comprehension and speed with our free interactive client-side tool.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How is reading speed calculated?",
+                "-name": "How is reading speed calculated?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Reading speed is typically calculated in Words Per Minute (WPM). It is measured by taking the total number of words read divided by the time it took in minutes."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is a good reading speed?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The average adult reading speed is around 200 to 250 words per minute. Skilled readers and speed readers can reach 400 to 700+ words per minute."
+                }
+            }
+        ]>
+    }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Nav -->
+    <header class="w-full bg-white border-b border-slate-200 py-4 px-6 shadow-sm">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <a href="/" class="text-indigo-600 font-semibold text-lg hover:underline">Home</a>
+            <span class="text-xs text-slate-500 uppercase tracking-wider font-medium">Productivity Tools</span>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+        
+        <!-- Top Ad Slot -->
+        <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+        <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3 text-center">Reading Speed Test (WPM)</h1>
+        <p class="text-slate-600 text-center mb-8 max-w-xl mx-auto">Test how fast you read. Click start, read the passage naturally, and click finish when you are done to see your Words Per Minute.</p>
+
+        <!-- Tool Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-12">
+            
+            <!-- Initial State / Controls -->
+            <div id="setup-view" class="text-center">
+                <button id="start-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-3 rounded-xl transition shadow-md shadow-indigo-100">
+                    Start Reading Test
+                </button>
+            </div>
+
+            <!-- Reading View -->
+            <div id="reading-view" class="hidden">
+                <div class="flex justify-between items-center mb-4 border-b pb-3">
+                    <span class="text-sm font-medium text-slate-500">Read the text below normally:</span>
+                    <div id="timer-display" class="text-indigo-600 font-bold text-lg">00:00</div>
+                </div>
+                
+                <div id="reading-passage" class="bg-slate-50 p-6 rounded-xl border border-slate-200 text-slate-700 leading-relaxed mb-6 select-none max-h-96 overflow-y-auto">
+                    <!-- Passage generated dynamically -->
+                </div>
+
+                <div class="text-center">
+                    <button id="finish-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-8 py-3 rounded-xl transition shadow-md shadow-emerald-100">
+                        I Have Finished Reading
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results View -->
+            <div id="results-view" class="hidden text-center">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6">Your Reading Results</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100">
+                        <span class="block text-xs font-semibold uppercase tracking-wider text-indigo-500 mb-1">Reading Speed</span>
+                        <span id="res-wpm" class="text-3xl font-black text-indigo-600">0</span>
+                        <span class="text-sm text-indigo-500 block">Words / Minute</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Time Taken</span>
+                        <span id="res-time" class="text-3xl font-black text-slate-700">0s</span>
+                        <span class="text-sm text-slate-500 block">Seconds</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Word Count</span>
+                        <span id="res-words" class="text-3xl font-black text-slate-700">0</span>
+                        <span class="text-sm text-slate-500 block">Total Words</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4">
+                    <button id="reset-btn" class="bg-slate-800 hover:bg-slate-900 text-white font-medium px-6 py-2.5 rounded-xl transition">
+                        Try Again
+                    </button>
+                    <button id="copy-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-6 py-2.5 rounded-xl transition border border-slate-300">
+                        Copy Score
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SEO Guide Section -->
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-12">
+            <h2 class="text-2xl font-bold text-slate-900 mb-4">How to Improve Your Reading Speed</h2>
+            <p class="text-slate-600 mb-4">Reading faster isn't just about skimming; it's about optimizing comprehension while reducing unnecessary habits like sub-vocalization (saying words in your head).</p>
+            
+            <h3 class="text-xl font-semibold text-slate-800 mt-6 mb-2">Top Tips for Faster Reading:</h3>
+            <ul class="list-disc list-inside text-slate-600 space-y-2 mb-6">
+                <li><strong>Use a pointer:</strong> Guide your eyes with a finger or card to maintain a steady, faster pace.</li>
+                <li><strong>Avoid regression:</strong> Stop re-reading sentences unnecessarily unless comprehension completely failed.</li>
+                <li><strong>Expand peripheral vision:</strong> Try taking in groups of words at a glance rather than focusing on one word at a time.</li>
+                <li><strong>Practice regularly:</strong> Just like physical exercise, consistent daily reading improves brain processing speed.</li>
+            </ul>
+        </article>
+
+        <!-- FAQ Section -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-12">
+            <h2 class="text-2xl font-bold text-slate-900 mb-6">Frequently Asked Questions</h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="font-semibold text-slate-800 text-lg mb-1">How is reading speed calculated?</h3>
+                    <p class="text-slate-600">Reading speed is typically calculated in Words Per Minute (WPM). It is measured by taking the total number of words read divided by the time it took in minutes.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-slate-800 text-lg mb-1">What is a good reading speed?</h3>
+                    <p class="text-slate-600">The average adult reading speed is around 200 to 250 words per minute. Skilled readers and speed readers can reach 400 to 700+ words per minute.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Ad Slot -->
+        <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+    <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">More Free Online Tools</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/calculate-expected-salary-after-raise/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Financial Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حساب الراتب المتوقع بعد الزيادة السنوية</div><div class="text-xs text-slate-500">أداة مجانية لحساب الراتب المتوقع بعد الزيادة السنوية أو نسبة العلاوة المقررة في مصر والسعودية بدقة وسرعة.</div></a><a href="/calculate-expected-delivery-date-pregnancy/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">الصحة والأسرة</div><div class="font-bold text-slate-800 text-sm mb-1">حاسبة موعد الولادة المتوقع - دقيقة وسهلة الاستخدام</div><div class="text-xs text-slate-500">أداة مجانية لحساب موعد الولادة المتوقع بدقة بناءً على تاريخ آخر دورة شهرية. أداة عربية سريعة وموثوقة للنساء في مصر والسعودية.</div></a><a href="/calculate-installment-with-down-payment-egypt-saudi/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Financial Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حساب القسط مع المقدم - مصر والسعودية</div><div class="text-xs text-slate-500">أداة مجانية لحساب الأقساط الشهرية بناءً على قيمة المنتج والمقدم وفترة السداد في مصر والسعودية. احسب خطة التمويل أو التقسيط بسهولة وسرعة.</div></a><a href="/calculate-service-charge-restaurant/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حساب خدمة المطاعم والنسبة المئوية | أداة حساب الخدمة والضريبة أونلاين</div><div class="text-xs text-slate-500">أداة مجانية لحساب قيمة خدمة المطاعم (Service Charge) والضريبة المضافة على الفواتير بسهولة في مصر والسعودية، لمعرفة المبلغ الإجمالي بدقة قبل الدفع.</div></a></div></section>
+</main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+        <p>&copy; 2026 Reading Speed Test Tool. All rights reserved.</p>
+    </footer>
+
+    <!-- Client-side Logic -->
+    <script>
+        const passageText = `Throughout human history, the way we consume information has continually evolved. From ancient stone tablets and handwritten scrolls to modern e-readers and digital screens, our desire to acquire knowledge remains constant. Reading is not merely a method of processing symbols; it is a profound cognitive bridge connecting minds across generations and vast geographical expanses. When we open a book or read a well-crafted article, we engage multiple regions of the brain. We visualize scenarios, empathize with characters, analyze complex arguments, and synthesize new ideas. This mental workout strengthens neural pathways, improves vocabulary, and enhances analytical thinking capabilities.
+
+Despite the rise of video and audio content, the written word retains a unique power. It allows readers to control the pace of information intake, pausing to reflect or speeding up through familiar concepts. Developing efficient reading habits can significantly boost personal productivity and academic success. However, many individuals struggle with slow reading speeds, often caused by habits formed in childhood, such as sub-vocalization or backtracking. By understanding these habits and consciously practicing techniques to expand peripheral vision and reduce mental narration, anyone can dramatically increase their reading speed while retaining high levels of comprehension. Consistency is key, and dedicating just fifteen minutes a day to focused reading practice can yield remarkable long-term cognitive benefits.`;
+
+        const setupView = document.getElementById('setup-view');
+        const readingView = document.getElementById('reading-view');
+        const resultsView = document.getElementById('results-view');
+        
+        const startBtn = document.getElementById('start-btn');
+        const finishBtn = document.getElementById('finish-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        
+        const readingPassage = document.getElementById('reading-passage');
+        const timerDisplay = document.getElementById('timer-display');
+        
+        const resWpm = document.getElementById('res-wpm');
+        const resTime = document.getElementById('res-time');
+        const resWords = document.getElementById('res-words');
+
+        let startTime = 0;
+        let timerInterval = null;
+        let elapsedSeconds = 0;
+        
+        const wordsArray = passageText.trim().split(/\s+/);
+        const totalWordCount = wordsArray.length;
+        readingPassage.innerText = passageText;
+
+        startBtn.addEventListener('click', () => {
+            setupView.classList.add('hidden');
+            readingView.classList.remove('hidden');
+            
+            startTime = Date.now();
+            elapsedSeconds = 0;
+            timerDisplay.innerText = "00:00";
+            
+            timerInterval = setInterval(() => {
+                elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+                let mins = Math.floor(elapsedSeconds / 60);
+                let secs = elapsedSeconds % 60;
+                timerDisplay.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
+        });
+
+        finishBtn.addEventListener('click', () => {
+            clearInterval(timerInterval);
+            readingView.classList.add('hidden');
+            resultsView.classList.remove('hidden');
+            
+            let timeInSeconds = Math.max(1, Math.floor((Date.now() - startTime) / 1000));
+            let minutes = timeInSeconds / 60;
+            let wpm = Math.round(totalWordCount / minutes);
+            
+            resWpm.innerText = wpm;
+            resTime.innerText = timeInSeconds + 's';
+            resWords.innerText = totalWordCount;
+        });
+
+        resetBtn.addEventListener('click', () => {
+            resultsView.classList.add('hidden');
+            setupView.classList.remove('hidden');
+        });
+
+        copyBtn.addEventListener('click', () => {
+            const scoreText = `My Reading Speed Test Result: ${resWpm.innerText} WPM (${resWords.innerText} words in ${resTime.innerText})! Try it out.`;
+            navigator.clipboard.writeText(scoreText).then(() => {
+                copyBtn.innerText = 'Copied!';
+                setTimeout(() => {
+                    copyBtn.innerText = 'Copy Score';
+                }, 2000);
+            });
+        });
+    </script>
+
+    <script src="/ads.js"></script>
+</body>
+</html>
