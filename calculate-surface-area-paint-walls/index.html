@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب كمية ودهان الحوائط - احسب كمية الدهان وغرف النوم بدقة</title>
+    <meta name="description" content="احسب مساحة الحوائط وكمية الدهان المطلوبة لغرفتك أو منزلك بدقة عالية. أداة مجانية متوافقة مع السوق المصري والسعودي لتحديد لترات الدهان والتكلفة.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "كيف يتم حساب كمية الدهان المطلوبة للحوائط؟",
+          "Buku": "يتم حساب المساحة الإجمالية للجدران (الطول × الارتفاع × 2 + العرض × الارتفاع × 2)، ثم طرح مساحة الأبواب والشبابيك، وقسمة الناتج على معدل تغطية لتر الدهان الواحد."
+        },
+        {
+          "@type": "Question",
+          "name": "كم لتر دهان تحتاج الغرفة متوسطة الحجم؟",
+          "answer": "غرفة متوسطة بمساحة حوائط 40 متر مربع قد تحتاج تقريباً إلى 4 إلى 5 لترات للوجه الواحد اعتماداً على نوع الطلاء."
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Main Container -->
+    <div class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
+        
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-6 border-b pb-4">
+            <a href="/" class="text-blue-600 font-bold hover:underline text-sm">الرئيسية (Home)</a>
+            <span class="text-xs bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-semibold">أداة هندسية وديكور</span>
+        </header>
+
+        <!-- Top Ad Slot -->
+        <div id="ad-slot-top" class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+        <!-- Tool Wrapper -->
+        <main class="bg-white shadow-xl rounded-2xl p-6 md:p-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2 text-center">حاسبة كمية ودهان الحوائط</h1>
+            <p class="text-slate-600 text-center mb-8 text-sm md:text-base">احسب مساحة جدران غرفتك وكمية الطلاء (الدهان) اللازمة بدقة لتوفير أموالك ومواد التشطيب.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Inputs -->
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-slate-700">طول الغرفة (بالأمتار)</label>
+                        <input type="number" id="roomLength" step="0.1" value="4" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-slate-700">عرض الغرفة (بالأمتار)</label>
+                        <input type="number" id="roomWidth" step="0.1" value="3" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-slate-700">ارتفاع السقف (بالأمتار)</label>
+                        <input type="number" id="roomHeight" step="0.1" value="2.8" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-slate-700">مساحة الأبواب والشبابيك المستقطعة (متر مربع)</label>
+                        <input type="number" id="deductArea" step="0.1" value="4" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-slate-700">عدد الأوجه (الطبقات المطلوب دهانها)</label>
+                        <select id="coatsCount" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                            <option value="1">وجه واحد</option>
+                            <option value="2" selected>وجهان (2)</option>
+                            <option value="3">ثلاثة أوجه (3)</option>
+                        </select>
+                    </div>
+
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="calculatePaint()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-blue-600/20 cursor-pointer">احسب الكمية</button>
+                        <button onclick="resetForm()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3 rounded-xl transition cursor-pointer">إعادة ضبط</button>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">نتائج الحساب</h3>
+                        <div class="space-y-4 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-600">إجمالي مساحة الجدران:</span>
+                                <span id="resWallArea" class="font-bold text-slate-900">0 متر²</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-600">المساحة الصافية للدهان:</span>
+                                <span id="resNetArea" class="font-bold text-slate-900">0 متر²</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-600">كمية الدهان التقريبية:</span>
+                                <span id="resPaintLiters" class="font-bold text-blue-600 text-base">0 لتر</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-600">عدد العبوات المقترحة (جالون 3 لتر / 10 لتر):</span>
+                                <span id="resCans" class="font-bold text-slate-900">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="copyResults()" class="mt-6 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl transition text-sm cursor-pointer">نسخ النتائج</button>
+                </div>
+            </div>
+        <section class="mt-10 pt-8 border-t border-slate-200"><h2 class="text-lg font-extrabold text-slate-800 mb-4">أدوات مجانية أخرى قد تهمك</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/calculate-concrete-block-quantity/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Construction Tools</div><div class="font-bold text-slate-800 text-sm mb-1">حساب عدد الطوب للبناء - حاسبة كميات الطوب الأسمنتي والحراري</div><div class="text-xs text-slate-500">أداة مجانية دقيقة لحساب عدد الطوب الأسمنتي والأحمر اللازم لبناء الجدران والغرف في مصر والسعودية، مع حساب تكلفة المونة والمساحة الصافية بدقة.</div></a><a href="/calculate-expected-weight-loss-duration/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">الصحة والرشاقة</div><div class="font-bold text-slate-800 text-sm mb-1">حسابة مدة خسارة الوزن المتوقعة - خطتك للوصول للوزن المثالي</div><div class="text-xs text-slate-500">أداة مجانية دقيقة لحساب الوقت المتوقع للوصول إلى الوزن المطلوب بناءً على معدل الحرق والنشاط اليومي في مصر والسعودية.</div></a><a href="/calculate-reading-time-and-word-count/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">Productivity</div><div class="font-bold text-slate-800 text-sm mb-1">Reading Time & Word Count Calculator | Free Online Tool</div><div class="text-xs text-slate-500">Instantly calculate word count, character count, sentence count, and estimated reading time for your essays, blog posts, and articles with our free online tool.</div></a><a href="/calculate-overtime-pay-egypt-saudi/" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 transition"><div class="text-xs font-semibold text-emerald-700 mb-1">إدارة وأعمال</div><div class="font-bold text-slate-800 text-sm mb-1">حاسبة العمل الإضافي (الأوفر تايم) - مصر والسعودية</div><div class="text-xs text-slate-500">أداة مجانية لحساب أجر ساعات العمل الإضافية (الأوفر تايم) بدقة وفقاً لنظام العمل السعودي وقانون العمل المصري، مع إمكانية طباعة ونسخ التقرير.</div></a></div></section>
+</main>
+
+        <!-- SEO Guide & FAQ -->
+        <section class="mt-12 bg-white rounded-2xl p-6 md:p-8 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">دليل حساب ودهان الحوائط للمنازل</h2>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                يعتبر حساب كمية الدهان بدقة خطوة أساسية عند تشطيب الشقق والمنازل في مصر والسعودية لتجنب هدر المواد أو النقصان أثناء العمل. غالباً ما يغطي لتر الدهان الواحد حوالي 10 إلى 12 متر مربع للوجه الواحد، مع الأخذ في الاعتبار امتصاص الحوائط الجديدة للبطانة.
+            </p>
+            <h3 class="text-lg font-bold text-slate-900 mb-2 mt-6">الأسئلة الشائعة</h3>
+            <div class="space-y-3 text-sm">
+                <div>
+                    <h4 class="font-bold text-slate-800">كيف يتم حساب كمية الدهان المطلوبة للحوائط؟</h4>
+                    <p class="text-slate-600">يتم حساب المساحة الإجمالية للجدران ثم طرح مساحة الأبواب والشبابيك، وقسمة الناتج على معدل تغطية لتر الدهان الواحد.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800">كم لتر دهان تحتاج الغرفة متوسطة الحجم؟</h4>
+                    <p class="text-slate-600">غرفة متوسطة بمساحة حوائط 40 متر مربع قد تحتاج تقريباً إلى 4 إلى 5 لترات للوجه الواحد اعتماداً على نوع الطلاء.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Ad Slot -->
+        <div id="ad-slot-bottom" class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400 my-6">Ad Space</div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t py-4 text-center text-xs text-slate-500">
+        جميع الحقوق محفوظة © 2025 - حاسبة دهان الحوائط
+    </footer>
+
+    <!-- Script Logic -->
+    <script>
+        function calculatePaint() {
+            const length = parseFloat(document.getElementById('roomLength').value) || 0;
+            const width = parseFloat(document.getElementById('roomWidth').value) || 0;
+            const height = parseFloat(document.getElementById('roomHeight').value) || 0;
+            const deduct = parseFloat(document.getElementById('deductArea').value) || 0;
+            const coats = parseInt(document.getElementById('coatsCount').value) || 1;
+
+            // Gross wall area = (Length + Width) * 2 * Height
+            const grossArea = (length + width) * 2 * height;
+            let netArea = grossArea - deduct;
+            if (netArea < 0) netArea = 0;
+
+            const totalPaintedArea = netArea * coats;
+            // Average coverage: 1 liter covers ~11 sqm per coat
+            const litersNeeded = totalPaintedArea / 11;
+
+            // Suggest cans (assuming 3L or 10L buckets)
+            let cansText = '';
+            const l = Math.ceil(litersNeeded);
+            if (l <= 3) {
+                cansText = 'عبوة واحدة (3 لتر تقريباً)';
+            } else if (l <= 10) {
+                cansText = 'عبوة (10 لتر)';
+            } else {
+                const buckets10 = Math.floor(l / 10);
+                const remainder = l % 10;
+                cansText = `${buckets10} عبوة (10 لتر) + ${remainder} لتر`;
+            }
+
+            document.getElementById('resWallArea').innerText = grossArea.toFixed(2) + ' متر²';
+            document.getElementById('resNetArea').innerText = netArea.toFixed(2) + ' متر²';
+            document.getElementById('resPaintLiters').innerText = litersNeeded.toFixed(1) + ' لتر';
+            document.getElementById('resCans').innerText = cansText;
+        }
+
+        function resetForm() {
+            document.getElementById('roomLength').value = 4;
+            document.getElementById('roomWidth').value = 3;
+            document.getElementById('roomHeight').value = 2.8;
+            document.getElementById('deductArea').value = 4;
+            document.getElementById('coatsCount').value = 2;
+            calculatePaint();
+        }
+
+        function copyResults() {
+            const wall = document.getElementById('resWallArea').innerText;
+            const net = document.getElementById('resNetArea').innerText;
+            const paint = document.getElementById('resPaintLiters').innerText;
+            const cans = document.getElementById('resCans').innerText;
+            
+            const text = `نتائج حاسبة الدهان:\n- مساحة الجدران: ${wall}\n- المساحة الصافية: ${net}\n- كمية الدهان: ${paint}\n- العبوات المقترحة: ${cans}`;
+            navigator.clipboard.writeText(text);
+            alert('تم نسخ النتائج بنجاح!');
+        }
+
+        // Run initial calculation
+        window.onload = calculatePaint;
+    </script>
+    <script src="/ads.js"></script>
+</body>
+</html>
